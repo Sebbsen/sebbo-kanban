@@ -20,6 +20,8 @@ export default function CardPreview({ card, cardPrefix }: CardPreviewProps) {
       description={card.description ?? null}
       comments={card.comments}
       attachments={card.attachments}
+      cover={card.cover}
+      cardPublicId={card.publicId}
       dueDate={card.dueDate ?? null}
     />
   );

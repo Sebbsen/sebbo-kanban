@@ -1,11 +1,22 @@
 import { t } from "@lingui/core/macro";
 import { formatDistanceToNow } from "date-fns";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { HiEllipsisHorizontal, HiPencil, HiTrash } from "react-icons/hi2";
+import { useRef, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import {
+  HiEllipsisHorizontal,
+  HiOutlinePaperClip,
+  HiPencil,
+  HiTrash,
+} from "react-icons/hi2";
+import { PiPushPin, PiPushPinSlash } from "react-icons/pi";
 
-import { useGetCard, useUpdateCardComment } from "@kan/api-client/hooks";
+import {
+  useAddCardCommentAttachments,
+  useGetCard,
+  useUpdateCardComment,
+} from "@kan/api-client/hooks";
 
+import type { CommentAttachment } from "./comment-attachments";
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import Dropdown from "~/components/Dropdown";
@@ -16,6 +27,9 @@ import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
 import { getAvatarUrl } from "~/utils/helpers";
+import { useCommentPin } from "../hooks/use-comment-pin";
+import { CommentAttachments } from "./comment-attachments";
+import { getCommentFilesError } from "./comment-file-validation";
 import {
   getMentionableMembers,
   useBoardAssignableMembers,
@@ -35,7 +49,9 @@ const Comment = ({
   isLoading,
   createdAt,
   comment,
+  attachments = [],
   isAuthor,
+  canPin = false,
   isEdited = false,
   isViewOnly = false,
 }: {
@@ -48,20 +64,25 @@ const Comment = ({
   isLoading: boolean;
   createdAt: string;
   comment: string | undefined;
+  attachments?: CommentAttachment[];
   isAuthor: boolean;
+  canPin?: boolean;
   isEdited: boolean;
   isViewOnly: boolean;
 }) => {
   const [isEditing, setIsEditing] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const cardCache = useCardCache();
   const { showPopup } = usePopup();
   const { openModal } = useModal();
   const { canEditComment, canDeleteComment } = usePermissions();
-  const { handleSubmit, setValue, watch } = useForm<FormValues>({
+  const commentPin = useCommentPin(cardPublicId);
+  const { handleSubmit, setValue, control } = useForm<FormValues>({
     defaultValues: {
-      comment,
+      comment: comment ?? "",
     },
   });
+  const draft = useWatch({ control, name: "comment" });
 
   const { data: cardData } = useGetCard(cardPublicId, {
     query: {
@@ -96,7 +117,42 @@ const Comment = ({
     },
   });
 
+  const addCommentAttachments = useAddCardCommentAttachments({
+    mutation: {
+      onSuccess: () => invalidateCard(cardCache, cardPublicId),
+      onError: () =>
+        showPopup({
+          header: t`Upload failed`,
+          message: t`Failed to upload attachment. Please try again.`,
+          icon: "error",
+        }),
+    },
+  });
+
   if (!publicId) return null;
+
+  const isManuallyPinned =
+    !cardData?.pinLatest && cardData?.pinnedComment?.publicId === publicId;
+  const canEditOwnComment = isAuthor && canEditComment;
+  const canRemoveComment = isAuthor || canDeleteComment;
+  const canAttachFiles = canEditOwnComment && !isViewOnly;
+  const showMenu =
+    !isViewOnly && (canPin || canEditOwnComment || canRemoveComment);
+
+  const appendFiles = (selectedFiles: FileList | null) => {
+    const files = Array.from(selectedFiles ?? []);
+    if (!files.length) return;
+    const error = getCommentFilesError(files);
+    if (error) {
+      showPopup({ header: t`Upload failed`, message: error, icon: "error" });
+      return;
+    }
+    addCommentAttachments.mutate({
+      cardPublicId,
+      commentPublicId: publicId,
+      data: { files },
+    });
+  };
 
   const onSubmit = (data: FormValues) => {
     updateCommentMutation.mutate({
@@ -107,7 +163,26 @@ const Comment = ({
   };
 
   const dropdownItems = [
-    ...(isAuthor && canEditComment
+    ...(canPin
+      ? [
+          {
+            label: isManuallyPinned ? t`Unpin comment` : t`Pin comment`,
+            action: () =>
+              commentPin.mutate({
+                cardPublicId,
+                commentPublicId: publicId,
+                data: { pinned: !isManuallyPinned },
+              }),
+            disabled: commentPin.isPending,
+            icon: isManuallyPinned ? (
+              <PiPushPinSlash className="size-4 text-dark-900" />
+            ) : (
+              <PiPushPin className="size-4 text-dark-900" />
+            ),
+          },
+        ]
+      : []),
+    ...(canEditOwnComment
       ? [
           {
             label: t`Edit comment`,
@@ -116,7 +191,17 @@ const Comment = ({
           },
         ]
       : []),
-    ...(isAuthor || canDeleteComment
+    ...(canAttachFiles
+      ? [
+          {
+            label: t`Attach files`,
+            action: () => fileInput.current?.click(),
+            disabled: addCommentAttachments.isPending,
+            icon: <HiOutlinePaperClip className="size-4 text-dark-900" />,
+          },
+        ]
+      : []),
+    ...(canRemoveComment
       ? [
           {
             label: t`Delete comment`,
@@ -164,7 +249,7 @@ const Comment = ({
           </p>
         </div>
 
-        {dropdownItems.length > 0 && !isViewOnly && (
+        {showMenu && (
           <div className="absolute top-4 right-4">
             <Dropdown items={dropdownItems} ariaLabel={t`Comment options`}>
               <HiEllipsisHorizontal className="h-5 w-5 text-light-900 dark:text-dark-800" />
@@ -172,21 +257,35 @@ const Comment = ({
           </div>
         )}
       </div>
+      {canAttachFiles && (
+        <input
+          ref={fileInput}
+          type="file"
+          multiple
+          hidden
+          onChange={(event) => {
+            appendFiles(event.currentTarget.files);
+            event.currentTarget.value = "";
+          }}
+        />
+      )}
       {!isEditing ? (
-        <div className="mt-2">
-          <Editor
-            content={comment ?? null}
-            readOnly={true}
-            workspaceMembers={workspaceMembers}
-            enableYouTubeEmbed={false}
-            disableHeadings={true}
-          />
-        </div>
+        comment && (
+          <div className="mt-2">
+            <Editor
+              content={comment}
+              readOnly={true}
+              workspaceMembers={workspaceMembers}
+              enableYouTubeEmbed={false}
+              disableHeadings={true}
+            />
+          </div>
+        )
       ) : (
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="mt-2">
             <Editor
-              content={watch("comment")}
+              content={draft}
               onChange={(value) => setValue("comment", value)}
               workspaceMembers={workspaceMembers}
               enableYouTubeEmbed={false}
@@ -211,6 +310,17 @@ const Comment = ({
             </Button>
           </div>
         </form>
+      )}
+      <CommentAttachments
+        cardPublicId={cardPublicId}
+        commentPublicId={publicId}
+        attachments={attachments}
+      />
+      {addCommentAttachments.isPending && (
+        <p
+          role="status"
+          className="mt-2 text-xs text-light-800 dark:text-dark-800"
+        >{t`Uploading...`}</p>
       )}
     </div>
   );

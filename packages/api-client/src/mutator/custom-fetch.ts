@@ -36,12 +36,18 @@ export const customFetch = async <T>(
     },
     credentials: "include",
   });
-  const isJson = response.headers
-    .get("content-type")
-    ?.includes("application/json");
-  const data = isJson
-    ? await response.json().catch(() => undefined)
-    : undefined;
+  const contentType = response.headers.get("content-type");
+  const isJson = contentType?.includes("application/json");
+  const isBinary =
+    response.ok &&
+    (contentType?.startsWith("image/") ||
+      contentType?.startsWith("audio/") ||
+      contentType === "application/octet-stream");
+  const data = isBinary
+    ? await response.blob()
+    : isJson
+      ? await response.json().catch(() => undefined)
+      : undefined;
 
   // A lapsed or cleared session goes through /api/session/reset, which repairs
   // a session the API can't see or signs the user out, then on to sign in.
@@ -58,7 +64,7 @@ export const customFetch = async <T>(
     location.href = `/api/session/reset?next=${encodeURIComponent(location.pathname + location.search)}`;
   }
 
-  if (!response.ok || (!isJson && response.status !== 204)) {
+  if (!response.ok || (!isJson && !isBinary && response.status !== 204)) {
     const body = (typeof data === "object" && data ? data : {}) as {
       code?: unknown;
       message?: unknown;

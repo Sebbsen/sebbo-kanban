@@ -17,6 +17,7 @@ const FORWARDED_HEADERS = [
   "cookie",
   "expo-origin",
   "origin",
+  "range",
   "referer",
   "stripe-signature",
   "user-agent",
@@ -73,14 +74,30 @@ export async function proxyToApi(
   }
 
   const hasBody = req.method !== "GET" && req.method !== "HEAD";
+  const streamBody =
+    req.method === "POST" &&
+    /\/comments\/(?:with-attachments|[^/?]+\/attachments)(?:\?|$)/.test(path);
   let upstream: Response;
   try {
-    upstream = await fetch(`${apiBaseUrl.replace(/\/$/, "")}${path}`, {
+    const options: RequestInit & { duplex?: "half" } = {
       method: req.method,
       headers,
-      body: hasBody ? await readBody(req) : undefined,
       redirect: "manual",
-    });
+    };
+    if (streamBody) {
+      const length = req.headers["content-length"];
+      if (length) headers.set("content-length", length);
+      options.body = Readable.toWeb(req, {
+        strategy: {
+          highWaterMark: req.readableHighWaterMark,
+          size: (chunk: Uint8Array) => chunk.byteLength,
+        },
+      }) as BodyInit;
+      options.duplex = "half";
+    } else if (hasBody) {
+      options.body = await readBody(req);
+    }
+    upstream = await fetch(`${apiBaseUrl.replace(/\/$/, "")}${path}`, options);
   } catch (error) {
     log.error(
       { err: error, apiBaseUrl },
@@ -100,9 +117,35 @@ export async function proxyToApi(
   const cookies = upstream.headers.getSetCookie();
   if (cookies.length) res.setHeader("set-cookie", cookies);
 
+  if (!upstream.body) {
+    res.end();
+    return;
+  }
+
   if (
     req.method === "GET" &&
-    upstream.body &&
+    (upstream.headers.get("content-type")?.startsWith("image/") ||
+      upstream.headers.get("content-type")?.startsWith("audio/") ||
+      upstream.headers.has("content-disposition"))
+  ) {
+    passHeaders(
+      "cache-control",
+      "vary",
+      "x-content-type-options",
+      "content-disposition",
+      "content-length",
+      "content-range",
+      "accept-ranges",
+    );
+    await pipeline(
+      Readable.fromWeb(upstream.body as ReadableStream),
+      res,
+    ).catch(() => undefined);
+    return;
+  }
+
+  if (
+    req.method === "GET" &&
     upstream.headers.get("content-type")?.startsWith("text/event-stream")
   ) {
     // These stop the stream being compressed or buffered.

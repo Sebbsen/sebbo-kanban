@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { memberStatuses } from "@kan/db/schema";
 
+import { cardCoverSchema } from "../../../common/dto/card-cover.dto.js";
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
 import { EMAIL_VISIBILITY } from "../../board-member/dto/board-member.dto.js";
 
@@ -106,6 +107,7 @@ const boardDetailCardSchema = z.object({
   index: z.number(),
   cardNumber: z.number().nullable(),
   dueDate: z.iso.datetime().nullable(),
+  cover: cardCoverSchema,
   labelPublicIds: z
     .array(z.string())
     .describe("The card's labels, found in the board's labels."),
@@ -243,6 +245,7 @@ export const BoardBySlugSchema = z.object({
           description: z.string().nullable(),
           index: z.number(),
           dueDate: z.iso.datetime().nullable(),
+          cover: cardCoverSchema,
           labelPublicIds: z
             .array(z.string())
             .describe("The card's labels, found in the board's labels."),

@@ -627,6 +627,14 @@ describe("CardService.getComment", () => {
       createdBy: "user_1",
       createdAt: new Date("2026-01-01T00:00:00.000Z"),
       updatedAt: null,
+      attachments: [
+        {
+          publicId: "asset_123456",
+          filename: "cue.wav",
+          contentType: "audio/wav",
+          size: 12,
+        },
+      ],
     });
 
     const result = await service.getComment({
@@ -641,6 +649,14 @@ describe("CardService.getComment", () => {
       createdBy: "user_1",
       createdAt: "2026-01-01T00:00:00.000Z",
       updatedAt: null,
+      attachments: [
+        {
+          publicId: "asset_123456",
+          filename: "cue.wav",
+          contentType: "audio/wav",
+          size: 12,
+        },
+      ],
     });
     expect(permissions.assertPermission).toHaveBeenCalledWith(
       expect.anything(),

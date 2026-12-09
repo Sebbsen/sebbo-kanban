@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { memberStatuses } from "@kan/db/schema";
 
+import { cardCoverSchema } from "../../../common/dto/card-cover.dto.js";
 import { nextCursor, paginationQuery } from "../../../common/pagination.js";
 
 const isoDate = z.iso.datetime();
@@ -22,6 +23,13 @@ const listRefSchema = z
   .object({ publicId: z.string(), name: z.string(), index: z.number() })
   .nullable();
 
+const commentAttachmentSchema = z.object({
+  publicId: z.string(),
+  filename: z.string(),
+  contentType: z.string(),
+  size: z.number(),
+});
+
 const commentRefSchema = z
   .object({
     publicId: z.string(),
@@ -29,6 +37,7 @@ const commentRefSchema = z
     createdBy: z.string().nullable(),
     updatedAt: isoDate.nullable(),
     deletedAt: isoDate.nullable(),
+    attachments: z.array(commentAttachmentSchema).optional(),
   })
   .nullable();
 
@@ -131,6 +140,20 @@ export const CommentSchema = z.object({
 
 export class CommentDto extends createZodDto(CommentSchema) {}
 
+export class SetCardCommentPinDto extends createZodDto(
+  z.object({ pinned: z.boolean() }),
+) {}
+
+export class SetCardPinLatestDto extends createZodDto(
+  z.object({ enabled: z.boolean() }),
+) {}
+
+export class CommentWithAttachmentsDto extends createZodDto(
+  z.object({
+    comment: z.string().max(10000).default(""),
+  }),
+) {}
+
 export const CommentResponseSchema = z.object({
   publicId: z.string(),
   comment: z.string(),
@@ -145,6 +168,7 @@ export const CommentDetailResponseSchema = CommentResponseSchema.extend({
     ),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime().nullable(),
+  attachments: z.array(commentAttachmentSchema).optional(),
 });
 
 export class CommentDetailResponseDto extends createZodDto(
@@ -194,6 +218,20 @@ export const CardDetailSchema = z.object({
   dueDate: isoDate.nullable(),
   createdBy: z.string().nullable(),
   archivedAt: isoDate.nullable(),
+  cover: cardCoverSchema,
+  pinLatest: z.boolean().optional(),
+  pinnedComment: CommentDetailResponseSchema.omit({ createdBy: true })
+    .extend({
+      author: z
+        .object({
+          id: z.string(),
+          name: z.string().nullable(),
+          image: z.string().nullable(),
+        })
+        .nullable(),
+    })
+    .nullable()
+    .optional(),
   labels: z.array(labelSchema),
   attachments: z.array(
     z.object({
@@ -250,6 +288,10 @@ export const CardDetailSchema = z.object({
 });
 
 export class CardDetailDto extends createZodDto(CardDetailSchema) {}
+
+export class AttachmentImageQueryDto extends createZodDto(
+  z.object({ animated: z.literal("true").optional() }),
+) {}
 
 export const ActivitiesQuerySchema = z.object({
   ...paginationQuery(10),

@@ -1,5 +1,10 @@
 # AGENTS.md
 
+## Local Environment by Default
+
+- Treat requests to add, import, or change anything in this project as requests for the local development project. Use local services and local data for these operations.
+- Write to the live project only when the user explicitly requests a live change. Before writing, verify that the target app, database, storage, and connected tools point to the intended environment. A localhost URL can still proxy a live service.
+
 ## Project Overview
 
 Kan is an open-source project management tool (Trello alternative) built with:

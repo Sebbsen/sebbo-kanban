@@ -12,8 +12,11 @@ import {
 } from "react-icons/hi2";
 
 import { useDeleteAttachment } from "@kan/api-client/hooks";
+import { isCardCoverType } from "@kan/shared/utils";
 
+import AttachmentImage from "~/components/attachment-image";
 import { usePopup } from "~/providers/popup";
+import { useBoardCache } from "~/utils/boardCache";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
 
@@ -37,6 +40,7 @@ export function AttachmentThumbnails({
 }) {
   const { showPopup } = usePopup();
   const cardCache = useCardCache();
+  const boardCache = useBoardCache();
   const imageAttachments =
     attachments?.filter(
       (attachment) =>
@@ -64,7 +68,14 @@ export function AttachmentThumbnails({
           const updatedAttachments = oldCard.attachments.filter(
             (attachment) => attachment.publicId !== args.attachmentPublicId,
           );
-          return { ...oldCard, attachments: updatedAttachments };
+          return {
+            ...oldCard,
+            attachments: updatedAttachments,
+            cover:
+              oldCard.cover?.publicId === args.attachmentPublicId
+                ? null
+                : oldCard.cover,
+          };
         });
 
         return { previousState: currentState };
@@ -82,9 +93,14 @@ export function AttachmentThumbnails({
         if (isReadOnly) return;
         setSelectedIndex(null);
       },
-      onSettled: async () => {
+      onSettled: async (_data, _error, args, context) => {
         if (isReadOnly) return;
-        await invalidateCard(cardCache, cardPublicId);
+        const previous = context?.previousState;
+        await Promise.all([
+          invalidateCard(cardCache, cardPublicId),
+          previous?.cover?.publicId === args.attachmentPublicId &&
+            boardCache.invalidate(previous.list.board.publicId),
+        ]);
       },
     },
   });
@@ -166,6 +182,7 @@ export function AttachmentThumbnails({
           return (
             <AttachmentThumbnail
               key={attachment.publicId}
+              cardPublicId={cardPublicId}
               attachment={{
                 publicId: attachment.publicId,
                 url: attachment.url,
@@ -173,7 +190,6 @@ export function AttachmentThumbnails({
                 contentType: attachment.contentType,
               }}
               onClick={() => openViewer(index)}
-              isImage={true}
             />
           );
         })}
@@ -334,16 +350,24 @@ export function AttachmentThumbnails({
                   {selectedAttachment?.url && (
                     <div className="relative">
                       <div className="relative mx-auto max-h-[90vh] w-full">
-                        <Image
-                          src={selectedAttachment.url}
-                          alt={
-                            selectedAttachment.originalFilename ?? "Attachment"
-                          }
-                          width={1920}
-                          height={1080}
-                          className="mx-auto max-h-[90vh] w-auto object-contain"
-                          unoptimized
-                        />
+                        {isCardCoverType(selectedAttachment.contentType) ? (
+                          <AttachmentImage
+                            key={selectedAttachment.publicId}
+                            attachment={selectedAttachment}
+                            cardPublicId={cardPublicId}
+                            className="mx-auto w-fit"
+                            imageClassName="h-full max-h-[90vh] w-auto object-contain"
+                          />
+                        ) : (
+                          <Image
+                            src={selectedAttachment.url}
+                            alt={selectedAttachment.originalFilename ?? ""}
+                            width={1920}
+                            height={1080}
+                            className="mx-auto max-h-[90vh] w-auto object-contain"
+                            unoptimized
+                          />
+                        )}
                       </div>
 
                       {imageAttachments.length > 1 && (
@@ -366,8 +390,8 @@ export function AttachmentThumbnails({
 
 function AttachmentThumbnail({
   attachment,
+  cardPublicId,
   onClick,
-  isImage,
 }: {
   attachment: {
     publicId: string;
@@ -375,16 +399,23 @@ function AttachmentThumbnail({
     originalFilename: string;
     contentType: string;
   };
+  cardPublicId: string;
   onClick: () => void;
-  isImage: boolean;
 }) {
   return (
     <button
       onClick={onClick}
       className="relative h-16 w-16 overflow-hidden rounded-xl border border-light-300 transition-transform hover:scale-105 dark:border-dark-300"
-      aria-label={`View ${attachment.originalFilename}`}
+      aria-label={t`View ${attachment.originalFilename}`}
     >
-      {isImage ? (
+      {isCardCoverType(attachment.contentType) ? (
+        <AttachmentImage
+          attachment={attachment}
+          cardPublicId={cardPublicId}
+          className="size-full"
+          imageClassName="size-full object-cover"
+        />
+      ) : (
         <Image
           src={attachment.url}
           alt={attachment.originalFilename}
@@ -392,10 +423,6 @@ function AttachmentThumbnail({
           className="object-cover"
           sizes="64px"
         />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-light-100 dark:bg-dark-100">
-          <HiDocumentText className="h-6 w-6 text-light-700 dark:text-dark-700" />
-        </div>
       )}
     </button>
   );

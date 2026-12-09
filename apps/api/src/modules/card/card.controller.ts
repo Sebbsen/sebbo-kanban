@@ -1,32 +1,65 @@
+import type { Response } from "express";
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
   Get,
+  Header,
+  Headers,
   Param,
   Patch,
   Post,
   Put,
   Query,
+  Res,
+  StreamableFile,
+  UploadedFiles,
   UseGuards,
+  UseInterceptors,
 } from "@nestjs/common";
-import { ApiOperation, ApiParam, ApiTags } from "@nestjs/swagger";
+import {
+  ApiBody,
+  ApiConsumes,
+  ApiOkResponse,
+  ApiOperation,
+  ApiParam,
+  ApiPartialContentResponse,
+  ApiProduces,
+  ApiQuery,
+  ApiTags,
+} from "@nestjs/swagger";
 import { ZodResponse } from "nestjs-zod";
 
+import {
+  attachmentContentDisposition,
+  CARD_COVER_TYPES,
+} from "@kan/shared/utils";
+
 import type { User } from "../../common/interfaces/user.interface.js";
+import type { CommentUpload } from "./comment-upload.js";
 import { AuthenticatedController } from "../../common/decorators/authenticated-controller.decorator.js";
 import { CurrentUser } from "../../common/decorators/current-user.decorator.js";
 import { NoContent } from "../../common/decorators/no-content.decorator.js";
 import { OptionalAuthGuard } from "../../common/guards/optional-auth.guard.js";
 import { CardService } from "./card.service.js";
 import {
+  CommentFileCleanupInterceptor,
+  CommentFilesInterceptor,
+  commentFilesSchema,
+} from "./comment-upload.js";
+import {
   ActivitiesQueryDto,
   ActivitiesResponseDto,
+  AttachmentImageQueryDto,
   CardDetailDto,
   CommentDetailResponseDto,
   CommentDto,
+  CommentWithAttachmentsDto,
   CreateCardDto,
   DuplicateCardDto,
+  SetCardCommentPinDto,
+  SetCardPinLatestDto,
   UpdateCardDto,
 } from "./dto/card.dto.js";
 
@@ -139,6 +172,74 @@ export class CardController {
     });
   }
 
+  @Post(":cardPublicId/comments/with-attachments")
+  @ApiOperation({
+    operationId: "addCardCommentWithAttachments",
+    summary: "Add a comment with files",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiConsumes("multipart/form-data")
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["files"],
+      properties: {
+        comment: { type: "string", maxLength: 10000 },
+        files: commentFilesSchema,
+      },
+    },
+  })
+  @UseInterceptors(CommentFileCleanupInterceptor, CommentFilesInterceptor)
+  @ZodResponse({ status: 201, type: CommentDetailResponseDto })
+  async addCommentWithAttachments(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Body() input: CommentWithAttachmentsDto,
+    @UploadedFiles() files: CommentUpload[] | undefined,
+  ) {
+    if (!files?.length)
+      throw new BadRequestException("Attach at least one file");
+    return this.cardService.addComment({
+      cardPublicId,
+      comment: input.comment,
+      userId: user.id,
+      files,
+    });
+  }
+
+  @Post(":cardPublicId/comments/:commentPublicId/attachments")
+  @ApiOperation({
+    operationId: "addCardCommentAttachments",
+    summary: "Attach files to an existing comment",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiParam({ name: "commentPublicId" })
+  @ApiConsumes("multipart/form-data")
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["files"],
+      properties: { files: commentFilesSchema },
+    },
+  })
+  @UseInterceptors(CommentFileCleanupInterceptor, CommentFilesInterceptor)
+  @NoContent()
+  async addCommentAttachments(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Param("commentPublicId") commentPublicId: string,
+    @UploadedFiles() files: CommentUpload[] | undefined,
+  ) {
+    if (!files?.length)
+      throw new BadRequestException("Attach at least one file");
+    await this.cardService.addCommentAttachments({
+      cardPublicId,
+      commentPublicId,
+      userId: user.id,
+      files,
+    });
+  }
+
   @Get(":cardPublicId/comments/:commentPublicId")
   @ApiOperation({ operationId: "getCardComment", summary: "Get a comment" })
   @ApiParam({ name: "cardPublicId" })
@@ -174,6 +275,47 @@ export class CardController {
       cardPublicId,
       commentPublicId,
       comment: input.comment,
+      userId: user.id,
+    });
+  }
+
+  @Put(":cardPublicId/comments/:commentPublicId/pin")
+  @ApiOperation({
+    operationId: "setCardCommentPin",
+    summary: "Pin or unpin a comment on its card",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiParam({ name: "commentPublicId" })
+  @NoContent()
+  async setCommentPin(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Param("commentPublicId") commentPublicId: string,
+    @Body() input: SetCardCommentPinDto,
+  ) {
+    await this.cardService.setCommentPin({
+      cardPublicId,
+      commentPublicId,
+      pinned: input.pinned,
+      userId: user.id,
+    });
+  }
+
+  @Put(":cardPublicId/comments/pin-latest")
+  @ApiOperation({
+    operationId: "setCardPinLatest",
+    summary: "Automatically pin the newest comment on a card",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @NoContent()
+  async setPinLatest(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Body() input: SetCardPinLatestDto,
+  ) {
+    await this.cardService.setPinLatest({
+      cardPublicId,
+      enabled: input.enabled,
       userId: user.id,
     });
   }
@@ -290,6 +432,87 @@ export class CardController {
 @Controller("cards")
 export class CardReadController {
   constructor(private readonly cardService: CardService) {}
+
+  @Get(":cardPublicId/attachments/:attachmentPublicId/image")
+  @ApiOperation({
+    operationId: "getCardAttachmentImage",
+    summary: "Get an attachment image or the first frame of a GIF",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiParam({ name: "attachmentPublicId" })
+  @ApiProduces(...CARD_COVER_TYPES)
+  @ApiOkResponse({ schema: { type: "string", format: "binary" } })
+  @Header("Cache-Control", "private, max-age=60")
+  @Header("Vary", "Cookie, Authorization, X-Api-Key")
+  @Header("X-Content-Type-Options", "nosniff")
+  async getAttachmentImage(
+    @CurrentUser() user: User | undefined,
+    @Param("cardPublicId") cardPublicId: string,
+    @Param("attachmentPublicId") attachmentPublicId: string,
+    @Query() query: AttachmentImageQueryDto,
+  ) {
+    return this.cardService.getAttachmentImage({
+      cardPublicId,
+      attachmentPublicId,
+      animated: query.animated === "true",
+      userId: user?.id,
+    });
+  }
+
+  @Get(
+    ":cardPublicId/comments/:commentPublicId/attachments/:attachmentPublicId",
+  )
+  @ApiOperation({
+    operationId: "getCardCommentAttachment",
+    summary: "Preview or download a comment attachment",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @ApiParam({ name: "commentPublicId" })
+  @ApiParam({ name: "attachmentPublicId" })
+  @ApiQuery({ name: "download", required: false, enum: ["1"] })
+  @ApiQuery({
+    name: "preview",
+    required: false,
+    enum: ["1"],
+    description: "Return the first frame of a GIF",
+  })
+  @ApiProduces("application/octet-stream")
+  @ApiOkResponse({ schema: { type: "string", format: "binary" } })
+  @ApiPartialContentResponse({ schema: { type: "string", format: "binary" } })
+  @Header("Cache-Control", "private, no-store")
+  @Header("X-Content-Type-Options", "nosniff")
+  async getCommentAttachment(
+    @CurrentUser() user: User | undefined,
+    @Param("cardPublicId") cardPublicId: string,
+    @Param("commentPublicId") commentPublicId: string,
+    @Param("attachmentPublicId") attachmentPublicId: string,
+    @Query("download") download: string | undefined,
+    @Query("preview") preview: string | undefined,
+    @Headers("range") range: string | undefined,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const file = await this.cardService.getCommentAttachment({
+      cardPublicId,
+      commentPublicId,
+      attachmentPublicId,
+      userId: user?.id,
+      range,
+      preview: preview === "1" && download !== "1",
+    });
+    response.setHeader("Accept-Ranges", file.acceptRanges);
+    if (file.contentRange) {
+      response.status(206);
+      response.setHeader("Content-Range", file.contentRange);
+    }
+    return new StreamableFile(file.body, {
+      type: file.contentType,
+      length: file.size,
+      disposition:
+        download === "1" || file.contentType === "application/octet-stream"
+          ? attachmentContentDisposition(file.filename)
+          : undefined,
+    });
+  }
 
   @Get(":cardPublicId")
   @ApiOperation({ operationId: "getCard", summary: "Get a card by public ID" })

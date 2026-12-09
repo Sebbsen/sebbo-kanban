@@ -1,5 +1,5 @@
 import type { Request } from "express";
-import { Body, Delete, Param, Post, Req } from "@nestjs/common";
+import { Body, Delete, Param, Post, Put, Req } from "@nestjs/common";
 import { ApiOperation, ApiParam } from "@nestjs/swagger";
 import { ZodResponse } from "nestjs-zod";
 
@@ -16,6 +16,7 @@ import {
   AttachmentResponseDto,
   ConfirmAttachmentDto,
   GenerateUploadUrlDto,
+  SetCardCoverDto,
   UploadUrlResponseDto,
 } from "./dto/attachment.dto.js";
 
@@ -24,6 +25,25 @@ const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
 @AuthenticatedController("Attachments", "cards/:cardPublicId/attachments")
 export class CardAttachmentController {
   constructor(private readonly attachmentService: AttachmentService) {}
+
+  @Put("cover")
+  @ApiOperation({
+    operationId: "setCardCover",
+    summary: "Set or remove the card's image cover",
+  })
+  @ApiParam({ name: "cardPublicId" })
+  @NoContent()
+  async setCover(
+    @CurrentUser() user: User,
+    @Param("cardPublicId") cardPublicId: string,
+    @Body() input: SetCardCoverDto,
+  ) {
+    await this.attachmentService.setCover({
+      cardPublicId,
+      attachmentPublicId: input.attachmentPublicId,
+      userId: user.id,
+    });
+  }
 
   @Post()
   @ApiOperation({

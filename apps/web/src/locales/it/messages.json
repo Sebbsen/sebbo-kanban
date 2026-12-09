@@ -6,7 +6,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        161
+        246
       ]
     ],
     "translation": " (modificato)"
@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        418
       ]
     ],
     "translation": "{0} | {1}"
@@ -558,11 +558,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        612
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        223
+        233
       ]
     ],
     "translation": "Attività"
@@ -711,11 +711,11 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        193
+        292
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        94
+        131
       ]
     ],
     "translation": "Aggiungi un commento..."
@@ -852,7 +852,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        103
       ]
     ],
     "translation": "ha aggiunto {0} etichette: <0>{labelList}</0>"
@@ -876,7 +876,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        137
       ]
     ],
     "translation": "ha aggiunto una checklist"
@@ -888,7 +888,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        140
       ]
     ],
     "translation": "ha aggiunto un elemento della checklist"
@@ -900,7 +900,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        129
       ]
     ],
     "translation": "ha aggiunto un'etichetta alla card"
@@ -912,7 +912,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        131
       ]
     ],
     "translation": "ha aggiunto un membro alla card"
@@ -924,7 +924,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        145
       ]
     ],
     "translation": "ha aggiunto un allegato"
@@ -940,7 +940,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        288
       ]
     ],
     "translation": "ha aggiunto un allegato <0>{0}</0>"
@@ -956,7 +956,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        218
       ]
     ],
     "translation": "ha aggiunto la checklist <0>{0}</0>"
@@ -972,7 +972,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        242
       ]
     ],
     "translation": "ha aggiunto l'elemento della checklist <0>{0}</0>"
@@ -988,7 +988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        202
       ]
     ],
     "translation": "ha aggiunto l'etichetta <0>{0}</0>"
@@ -1532,7 +1532,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        153
       ]
     ],
     "translation": "ha archiviato la scheda"
@@ -1700,7 +1700,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        182
       ]
     ],
     "translation": "ha assegnato <0>{0}</0> alla card"
@@ -1729,6 +1729,18 @@
       [
         "src/views/board/components/NewCardForm.tsx",
         619
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        197
+      ],
+      [
+        "src/views/card/components/NewCommentForm.tsx",
+        178
+      ],
+      [
+        "src/views/card/components/NewCommentForm.tsx",
+        181
       ]
     ],
     "translation": "Allega file"
@@ -1991,7 +2003,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        418
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2801,7 +2813,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        203
+        302
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -2885,7 +2897,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        418
       ]
     ],
     "translation": "Card"
@@ -2965,11 +2977,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        482
       ],
       [
         "src/views/card/index.tsx",
-        479
+        553
       ]
     ],
     "translation": "Card non trovata"
@@ -3033,7 +3045,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        42
+        43
       ]
     ],
     "translation": "URL della card copiato negli appunti"
@@ -3121,11 +3133,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        313
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        327
       ]
     ],
     "translation": "ha modificato la data di scadenza in <0>{formattedDate}</0>"
@@ -3330,7 +3342,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        473
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3338,7 +3350,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        135
+        136
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3415,7 +3427,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        169
+        254
       ]
     ],
     "translation": "Opzioni commento"
@@ -3484,7 +3496,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        142
       ]
     ],
     "translation": "ha completato un elemento della checklist"
@@ -3500,7 +3512,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        259
       ]
     ],
     "translation": "ha completato l'elemento della checklist <0>{0}</0>"
@@ -3936,6 +3948,22 @@
     ],
     "translation": "Funzionalità principali"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        119
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        147
+      ]
+    ],
+    "translation": "Copertina"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -4191,7 +4219,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        125
       ]
     ],
     "translation": "ha creato la card"
@@ -4582,7 +4610,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        122
+        207
       ]
     ],
     "translation": "Elimina commento"
@@ -4650,7 +4678,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        139
       ]
     ],
     "translation": "ha eliminato una checklist"
@@ -4662,7 +4690,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        144
       ]
     ],
     "translation": "ha eliminato un elemento della checklist"
@@ -4678,7 +4706,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        234
       ]
     ],
     "translation": "ha eliminato la checklist <0>{0}</0>"
@@ -4694,7 +4722,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        277
       ]
     ],
     "translation": "ha eliminato l'elemento della checklist <0>{0}</0>"
@@ -4722,6 +4750,18 @@
       ]
     ],
     "translation": "Area di lavoro di destinazione"
+  },
+  "FgZNZi": {
+    "message": "disabled automatic comment pinning",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        136
+      ]
+    ],
+    "translation": "ha disattivato il fissaggio automatico dei commenti"
   },
   "Odv3J6": {
     "message": "Disconnect GitHub",
@@ -4960,6 +5000,38 @@
     ],
     "translation": "Fatto"
   },
+  "qnTwse": {
+    "message": "Download {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        179
+      ],
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        180
+      ]
+    ],
+    "translation": "Scarica {filename}"
+  },
+  "3YP_Ra": {
+    "message": "Download all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        131
+      ]
+    ],
+    "translation": "Scarica tutto"
+  },
   "R3FsF4": {
     "message": "Download failed",
     "placeholders": {},
@@ -4967,7 +5039,11 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        160
+      ],
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        107
       ]
     ],
     "translation": "Download non riuscito"
@@ -4991,7 +5067,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        147
+        155
       ]
     ],
     "translation": "Data di scadenza"
@@ -5141,7 +5217,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        113
+        188
       ]
     ],
     "translation": "Modifica commento"
@@ -5293,6 +5369,30 @@
       ]
     ],
     "translation": "Visibilità email"
+  },
+  "LCl3An": {
+    "message": "Empty files cannot be attached.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-file-validation.ts",
+        5
+      ]
+    ],
+    "translation": "Non è possibile allegare file vuoti."
+  },
+  "3ro5iB": {
+    "message": "enabled automatic comment pinning",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        135
+      ]
+    ],
+    "translation": "ha attivato il fissaggio automatico dei commenti"
   },
   "bFREhu": {
     "message": "End of list",
@@ -5911,6 +6011,14 @@
       [
         "src/views/card/components/AttachmentUpload.tsx",
         45
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        93
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        126
       ]
     ],
     "translation": "Impossibile caricare l'allegato. Riprova."
@@ -6894,6 +7002,22 @@
     ],
     "translation": "Idee per migliorare questa pagina..."
   },
+  "hG89Ed": {
+    "message": "Image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        48
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        130
+      ]
+    ],
+    "translation": "Immagine"
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -7475,7 +7599,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        135
       ]
     ],
     "translation": "Etichette"
@@ -7700,7 +7824,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        40
+        41
       ],
       [
         "src/views/public/board/index.tsx",
@@ -7720,7 +7844,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        126
       ]
     ],
     "translation": "Lista"
@@ -7792,7 +7916,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        683
       ]
     ],
     "translation": "Carica altre attività"
@@ -7816,7 +7940,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        683
       ]
     ],
     "translation": "Caricamento..."
@@ -7930,7 +8054,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        143
       ]
     ],
     "translation": "ha contrassegnato un elemento della checklist come incompleto"
@@ -7946,7 +8070,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        268
       ]
     ],
     "translation": "ha contrassegnato l'elemento della checklist <0>{0}</0> come incompleto"
@@ -8034,11 +8158,15 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        56
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        89
+      ],
+      [
+        "src/views/card/index.tsx",
+        204
       ],
       [
         "src/views/members/index.tsx",
@@ -8106,7 +8234,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        145
       ],
       [
         "src/views/members/index.tsx",
@@ -8287,7 +8415,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        170
       ]
     ],
     "translation": "ha spostato la card da <0>{0}</0> a <1>{1}</1>"
@@ -8299,7 +8427,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        128
       ]
     ],
     "translation": "ha spostato la card in un'altra lista"
@@ -8752,7 +8880,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        161
       ]
     ],
     "translation": "Nessun URL di download disponibile per questo allegato."
@@ -9288,7 +9416,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        150
+        235
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -9464,6 +9592,58 @@
       ]
     ],
     "translation": "Scegli un piano per iniziare. Tutti i piani a pagamento includono una prova gratuita di 14 giorni."
+  },
+  "FxH3BF": {
+    "message": "Pin comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Comment.tsx",
+        169
+      ]
+    ],
+    "translation": "Fissa commento"
+  },
+  "Z6rthj": {
+    "message": "Pin latest comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        639
+      ]
+    ],
+    "translation": "Fissa l’ultimo commento"
+  },
+  "vePFAY": {
+    "message": "pinned a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        133
+      ]
+    ],
+    "translation": "ha fissato un commento"
+  },
+  "j_IIQy": {
+    "message": "Pinned comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        165
+      ],
+      [
+        "src/views/card/index.tsx",
+        171
+      ]
+    ],
+    "translation": "Commento fissato"
   },
   "GdgCoi": {
     "message": "Plan",
@@ -9692,11 +9872,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        508
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        88
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
@@ -9715,8 +9895,12 @@
         97
       ],
       [
+        "src/views/card/components/comment-attachments.tsx",
+        108
+      ],
+      [
         "src/views/card/components/Comment.tsx",
-        92
+        113
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -9756,15 +9940,19 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        46
+        87
+      ],
+      [
+        "src/views/card/hooks/use-comment-pin.ts",
+        23
       ],
       [
         "src/views/card/index.tsx",
-        238
+        302
       ],
       [
         "src/views/card/index.tsx",
-        252
+        316
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9863,6 +10051,10 @@
         179
       ],
       [
+        "src/views/card/components/card-cover-picker.tsx",
+        63
+      ],
+      [
         "src/views/card/components/Dropdown.tsx",
         60
       ],
@@ -9876,7 +10068,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        49
+        50
       ],
       [
         "src/views/public/board/index.tsx",
@@ -10200,6 +10392,18 @@
     ],
     "translation": "Rimuovi"
   },
+  "xhcj8E": {
+    "message": "Remove cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        138
+      ]
+    ],
+    "translation": "Rimuovi copertina"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -10220,6 +10424,10 @@
       [
         "src/views/board/components/NewCardForm.tsx",
         637
+      ],
+      [
+        "src/views/card/components/NewCommentForm.tsx",
+        146
       ]
     ],
     "translation": "Rimuovi file"
@@ -10274,7 +10482,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        117
       ]
     ],
     "translation": "ha rimosso {0} etichette: <0>{labelList}</0>"
@@ -10286,7 +10494,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        130
       ]
     ],
     "translation": "ha rimosso un'etichetta dalla card"
@@ -10298,7 +10506,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        132
       ]
     ],
     "translation": "ha rimosso un membro dalla card"
@@ -10310,7 +10518,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        146
       ]
     ],
     "translation": "ha rimosso un allegato"
@@ -10326,7 +10534,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        298
       ]
     ],
     "translation": "ha rimosso un allegato <0>{0}</0>"
@@ -10354,10 +10562,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        210
       ]
     ],
     "translation": "ha rimosso l'etichetta <0>{0}</0>"
+  },
+  "Df_U0i": {
+    "message": "removed the card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        149
+      ]
+    ],
+    "translation": "ha rimosso la copertina della scheda"
   },
   "aHRWVI": {
     "message": "removed the due date",
@@ -10366,11 +10586,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        152
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        334
       ]
     ],
     "translation": "ha rimosso la data di scadenza"
@@ -10382,7 +10602,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        138
       ]
     ],
     "translation": "ha rinominato una checklist"
@@ -10398,7 +10618,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        226
       ]
     ],
     "translation": "ha rinominato la checklist <0>{0}</0>"
@@ -10414,7 +10634,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        250
       ]
     ],
     "translation": "ha rinominato l'elemento della checklist in <0>{0}</0>"
@@ -10636,7 +10856,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        210
+        309
       ],
       [
         "src/views/settings/components/Avatar.tsx",
@@ -10968,7 +11188,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        179
       ]
     ],
     "translation": "ha auto-assegnato la card"
@@ -11132,7 +11352,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        150
       ]
     ],
     "translation": "ha impostato la scadenza"
@@ -11704,7 +11924,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        69
+        106
       ]
     ],
     "translation": "Invia"
@@ -11716,7 +11936,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        101
+        192
       ]
     ],
     "translation": "Invia commento"
@@ -12397,7 +12617,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        488
       ]
     ],
     "translation": "Questa scheda è archiviata."
@@ -12851,7 +13071,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        45
+        86
       ]
     ],
     "translation": "Impossibile aggiungere il commento"
@@ -12863,7 +13083,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        315
       ]
     ],
     "translation": "Impossibile aggiungere l'etichetta"
@@ -12927,7 +13147,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        47
+        48
       ],
       [
         "src/views/public/board/index.tsx",
@@ -13019,7 +13239,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        87
       ]
     ],
     "translation": "Impossibile eliminare l'allegato"
@@ -13103,7 +13323,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        507
       ]
     ],
     "translation": "Impossibile caricare le attività"
@@ -13280,7 +13500,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        237
+        301
       ]
     ],
     "translation": "Impossibile aggiornare la card"
@@ -13316,10 +13536,26 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        91
+        112
+      ],
+      [
+        "src/views/card/hooks/use-comment-pin.ts",
+        22
       ]
     ],
     "translation": "Impossibile aggiornare il commento"
+  },
+  "KLV1M-": {
+    "message": "Unable to update cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        62
+      ]
+    ],
+    "translation": "Impossibile aggiornare la copertina"
   },
   "C56tim": {
     "message": "Unable to update due date",
@@ -13424,7 +13660,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        496
       ]
     ],
     "translation": "Ripristina"
@@ -13464,7 +13700,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        154
       ]
     ],
     "translation": "ha ripristinato la scheda"
@@ -13480,7 +13716,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        193
       ]
     ],
     "translation": "ha rimosso l'assegnazione di <0>{0}</0> dalla card"
@@ -13492,7 +13728,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        190
       ]
     ],
     "translation": "ha rimosso la propria assegnazione dalla card"
@@ -13691,6 +13927,38 @@
     "translation": "Posti illimitati e funzionalità avanzate per team in crescita.",
     "obsolete": true
   },
+  "SefT_9": {
+    "message": "Unpin comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Comment.tsx",
+        169
+      ],
+      [
+        "src/views/card/index.tsx",
+        176
+      ],
+      [
+        "src/views/card/index.tsx",
+        177
+      ]
+    ],
+    "translation": "Rimuovi commento fissato"
+  },
+  "ia1ROQ": {
+    "message": "unpinned a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        134
+      ]
+    ],
+    "translation": "ha rimosso un commento fissato"
+  },
   "SMaFdc": {
     "message": "Unsubscribe",
     "placeholders": {},
@@ -13755,10 +14023,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        141
       ]
     ],
     "translation": "ha aggiornato un elemento della checklist"
+  },
+  "ruoR23": {
+    "message": "updated the card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        148
+      ]
+    ],
+    "translation": "ha aggiornato la copertina della scheda"
   },
   "tGwwnq": {
     "message": "updated the description",
@@ -13767,7 +14047,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        127
       ]
     ],
     "translation": "ha aggiornato la descrizione"
@@ -13779,7 +14059,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        151
       ]
     ],
     "translation": "ha aggiornato la data di scadenza"
@@ -13791,7 +14071,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        126
       ]
     ],
     "translation": "ha aggiornato il titolo"
@@ -13807,7 +14087,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        162
       ]
     ],
     "translation": "ha aggiornato il titolo in <0>{0}</0>"
@@ -13870,6 +14150,18 @@
     ],
     "translation": "Aggiorna il tuo piano"
   },
+  "xU7nw0": {
+    "message": "Upload cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        124
+      ]
+    ],
+    "translation": "Carica copertina"
+  },
   "b3Thhd": {
     "message": "Upload failed",
     "placeholders": {},
@@ -13878,9 +14170,33 @@
       [
         "src/views/card/components/AttachmentUpload.tsx",
         44
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        92
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        125
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        147
       ]
     ],
     "translation": "Caricamento non riuscito"
+  },
+  "GxkJXS": {
+    "message": "Uploading...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Comment.tsx",
+        323
+      ]
+    ],
+    "translation": "Caricamento in corso..."
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14037,6 +14353,22 @@
       ]
     ],
     "translation": "Video"
+  },
+  "4bzlcu": {
+    "message": "View {0}",
+    "placeholders": {
+      "0": [
+        "attachment.originalFilename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        409
+      ]
+    ],
+    "translation": "Visualizza {0}"
   },
   "FmfJjN": {
     "message": "View and manage your API keys.",

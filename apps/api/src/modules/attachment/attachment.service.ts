@@ -19,6 +19,7 @@ import {
   deleteObject,
   generateUID,
   generateUploadUrl,
+  isCardCoverType,
   uploadObject,
 } from "@kan/shared/utils";
 
@@ -177,6 +178,50 @@ export class AttachmentService {
     };
   }
 
+  async setCover(input: {
+    cardPublicId: string;
+    attachmentPublicId: string | null;
+    userId: string;
+  }) {
+    const card = await this.assertCanEditCard(input.cardPublicId, input.userId);
+
+    const changed = await db.transaction(async (tx) => {
+      const current = await assertFound(
+        cardAttachmentRepo.lockCardCover(tx, card.id),
+        "Card not found",
+      );
+      const attachment = input.attachmentPublicId
+        ? await assertFound(
+            cardAttachmentRepo.getActiveByCardAndPublicId(
+              tx,
+              card.id,
+              input.attachmentPublicId,
+            ),
+            "Attachment not found on this card",
+          )
+        : null;
+
+      if (attachment && !isCardCoverType(attachment.contentType)) {
+        throw new BadRequestException("Choose a supported image or GIF");
+      }
+
+      const attachmentId = attachment?.id ?? null;
+      if (current.coverAttachmentId === attachmentId) return false;
+
+      await cardAttachmentRepo.updateCardCover(tx, card.id, attachmentId);
+      await cardActivityRepo.create(tx, {
+        type: "card.updated.cover",
+        cardId: card.id,
+        attachmentId: attachment?.id,
+        toTitle: attachment?.originalFilename,
+        createdBy: input.userId,
+      });
+      return true;
+    });
+
+    if (changed) publishBoardChange(card.boardId, input.cardPublicId);
+  }
+
   async delete(input: { attachmentPublicId: string; userId: string }) {
     const attachment = await cardAttachmentRepo.getByPublicId(
       db,
@@ -210,6 +255,7 @@ export class AttachmentService {
 
     await cardAttachmentRepo.softDelete(db, {
       attachmentId: attachment.id,
+      cardId: attachment.cardId,
       deletedAt: new Date(),
     });
 

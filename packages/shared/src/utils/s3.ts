@@ -53,7 +53,7 @@ export async function generateUploadUrl(
   );
 }
 
-const contentDisposition = (filename: string) =>
+export const attachmentContentDisposition = (filename: string) =>
   `attachment; filename="${filename.replace(/[^\x20-\x7e]|["\\]/g, "_")}"; filename*=UTF-8''${encodeURIComponent(filename)}`;
 
 export async function generateDownloadUrl(
@@ -69,7 +69,8 @@ export async function generateDownloadUrl(
       Bucket: bucket,
       Key: key,
       ...(downloadFilename !== undefined && {
-        ResponseContentDisposition: contentDisposition(downloadFilename),
+        ResponseContentDisposition:
+          attachmentContentDisposition(downloadFilename),
       }),
     }),
     { expiresIn },
@@ -104,6 +105,23 @@ export async function deleteObject(bucket: string, key: string) {
       Key: key,
     }),
   );
+}
+
+export async function readObject(bucket: string, key: string) {
+  const { body, size } = await readObjectRange(bucket, key);
+  return { body, size };
+}
+
+export async function readObjectRange(
+  bucket: string,
+  key: string,
+  range?: string,
+) {
+  const { Body, ContentLength, ContentRange } = await createS3Client().send(
+    new GetObjectCommand({ Bucket: bucket, Key: key, Range: range }),
+  );
+  if (!Body || !("pipe" in Body)) throw new Error("Missing object body");
+  return { body: Body, size: ContentLength, contentRange: ContentRange };
 }
 
 // Full URLs (external providers) pass through; S3 keys get a presigned URL.

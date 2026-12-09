@@ -30,6 +30,8 @@ import {
 import { generateUID } from "@kan/shared/utils";
 
 import type { DbTransaction, Siblings, Slot } from "./position";
+import { activeCover, coverColumns } from "./cardAttachment.repo";
+import { getLatestByCardId, pinnedCommentSelection } from "./cardComment.repo";
 import { afterCursor, toPage } from "./pagination";
 import { neighbours as siblingNeighbours } from "./position";
 
@@ -498,6 +500,50 @@ export const createCardMemberRelationship = async (
   return { success: !!result };
 };
 
+export const setCommentPin = async (
+  tx: DbTransaction,
+  cardId: number,
+  commentId: number,
+  pinned: boolean,
+) => {
+  const [updated] = await tx
+    .update(cards)
+    .set({ pinnedCommentId: pinned ? commentId : null, pinLatest: false })
+    .where(
+      and(
+        eq(cards.id, cardId),
+        isNull(cards.deletedAt),
+        pinned
+          ? sql`(${cards.pinLatest} or ${cards.pinnedCommentId} is distinct from ${commentId})`
+          : and(
+              eq(cards.pinLatest, false),
+              eq(cards.pinnedCommentId, commentId),
+            ),
+      ),
+    )
+    .returning({ id: cards.id });
+  return !!updated;
+};
+
+export const setPinLatest = async (
+  tx: DbTransaction,
+  cardId: number,
+  enabled: boolean,
+) => {
+  const [updated] = await tx
+    .update(cards)
+    .set({ pinLatest: enabled, pinnedCommentId: null })
+    .where(
+      and(
+        eq(cards.id, cardId),
+        isNull(cards.deletedAt),
+        eq(cards.pinLatest, !enabled),
+      ),
+    )
+    .returning({ id: cards.id });
+  return !!updated;
+};
+
 export const getWithListAndMembersByPublicId = async (
   db: dbClient,
   cardPublicId: string,
@@ -514,8 +560,11 @@ export const getWithListAndMembersByPublicId = async (
       listId: true,
       position: true,
       archivedAt: true,
+      pinLatest: true,
     },
     with: {
+      cover: { columns: coverColumns },
+      pinnedComment: pinnedCommentSelection,
       labels: {
         with: {
           label: {
@@ -624,7 +673,14 @@ export const getWithListAndMembersByPublicId = async (
 
   if (!card) return null;
 
-  const { listId, position, ...rest } = card;
+  const { listId, position, cover, pinnedComment, ...rest } = card;
+  const selectedPin = card.pinLatest
+    ? await getLatestByCardId(db, card.id)
+    : pinnedComment;
+  const activePin =
+    selectedPin?.cardId === card.id && !selectedPin.deletedAt
+      ? selectedPin
+      : null;
   const [above] = await db
     .select({ count: count() })
     .from(cards)
@@ -638,6 +694,15 @@ export const getWithListAndMembersByPublicId = async (
 
   const formattedResult = {
     ...rest,
+    cover: activeCover(cover),
+    pinnedComment: activePin && {
+      publicId: activePin.publicId,
+      comment: activePin.comment,
+      createdAt: activePin.createdAt,
+      updatedAt: activePin.updatedAt,
+      author: activePin.createdBy,
+      attachments: activePin.attachments,
+    },
     index: above?.count ?? 0,
     checklists: card.checklists.map((checklist, index) => ({
       ...checklist,

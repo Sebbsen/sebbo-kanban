@@ -5,6 +5,7 @@ import { HiLink, HiXMark } from "react-icons/hi2";
 
 import { useGetCard } from "@kan/api-client/hooks";
 
+import AttachmentImage from "~/components/attachment-image";
 import Badge from "~/components/Badge";
 import Editor from "~/components/Editor";
 import LabelIcon from "~/components/LabelIcon";
@@ -199,6 +200,15 @@ export function CardModal({
                     />
                   </div>
                 </div>
+              )}
+              {data?.cover && cardPublicId && (
+                <AttachmentImage
+                  key={data.cover.publicId}
+                  attachment={data.cover}
+                  cardPublicId={cardPublicId}
+                  className="mb-6 aspect-video max-h-56 rounded-lg bg-light-200 dark:bg-dark-300"
+                  imageClassName="size-full object-cover"
+                />
               )}
               {data?.attachments &&
                 data.attachments.length > 0 &&

@@ -16,6 +16,7 @@ export default function Dropdown({
   buttonClassName,
 }: {
   items: {
+    id?: string;
     label: string;
     action?: () => void;
     icon?: React.ReactNode;
@@ -51,7 +52,7 @@ export default function Dropdown({
         >
           {items.map((item) => (
             <DropdownMenu.Item
-              key={item.label}
+              key={item.id ?? item.label}
               disabled={item.disabled ?? !item.action}
               onSelect={item.action}
               className={menuItemClass}

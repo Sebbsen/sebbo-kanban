@@ -8,6 +8,7 @@ import {
 } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
+import AttachmentImage, { useImageHover } from "~/components/attachment-image";
 import Avatar from "~/components/Avatar";
 import Badge from "~/components/Badge";
 import CircularProgress from "~/components/CircularProgress";
@@ -25,6 +26,8 @@ const Card = ({
   description,
   comments,
   attachments,
+  cover,
+  cardPublicId,
   dueDate: dueDateIso,
 }: {
   title: string;
@@ -57,9 +60,16 @@ const Card = ({
   description: string | null;
   comments: { publicId: string }[];
   attachments: { publicId: string }[];
+  cover?: {
+    publicId: string;
+    contentType: string;
+    originalFilename: string;
+  } | null;
+  cardPublicId?: string;
   dueDate?: string | null;
 }) => {
   const { dateLocale } = useLocalisation();
+  const { playing, hoverHandlers } = useImageHover();
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
   const showYear = dueDate ? !isSameYear(dueDate, new Date()) : false;
   const isOverdue = dueDate ? isBefore(dueDate, startOfDay(new Date())) : false;
@@ -89,7 +99,20 @@ const Card = ({
   const hasDueDate = !!dueDate;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-sm text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-colors hover:bg-white dark:bg-dark-200 dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:hover:bg-dark-300">
+    <div
+      {...(cover?.contentType === "image/gif" ? hoverHandlers : {})}
+      className="flex flex-col overflow-hidden rounded-lg bg-light-50 px-3 py-2 text-sm text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 transition-colors hover:bg-white dark:bg-dark-200 dark:text-dark-1000 dark:shadow-none dark:ring-white/5 dark:hover:bg-dark-300"
+    >
+      {cover && cardPublicId && (
+        <AttachmentImage
+          key={cover.publicId}
+          attachment={cover}
+          cardPublicId={cardPublicId}
+          playing={playing}
+          className="-mx-3 -mt-2 mb-2 aspect-video bg-light-200 dark:bg-dark-300"
+          imageClassName="size-full object-cover"
+        />
+      )}
       {ticketNumber && (
         <span className="mb-1 text-xs text-light-800 dark:text-dark-800">
           {ticketNumber}

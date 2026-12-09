@@ -1,7 +1,9 @@
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 import {
   bigint,
   bigserial,
+  boolean,
   customType,
   index,
   integer,
@@ -38,6 +40,10 @@ export const activityTypes = [
   "card.updated.comment.added",
   "card.updated.comment.updated",
   "card.updated.comment.deleted",
+  "card.updated.comment.pinned",
+  "card.updated.comment.unpinned",
+  "card.updated.comment.pin-latest.enabled",
+  "card.updated.comment.pin-latest.disabled",
   "card.updated.checklist.added",
   "card.updated.checklist.renamed",
   "card.updated.checklist.deleted",
@@ -48,6 +54,7 @@ export const activityTypes = [
   "card.updated.checklist.item.deleted",
   "card.updated.attachment.added",
   "card.updated.attachment.removed",
+  "card.updated.cover",
   "card.updated.dueDate.added",
   "card.updated.dueDate.updated",
   "card.updated.dueDate.removed",
@@ -90,6 +97,16 @@ export const cards = pgTable(
       () => imports.id,
     ),
     dueDate: timestamp("dueDate"),
+    coverAttachmentId: bigint("coverAttachmentId", {
+      mode: "number",
+    }).references((): AnyPgColumn => cardAttachments.id, {
+      onDelete: "set null",
+    }),
+    pinnedCommentId: bigint("pinnedCommentId", { mode: "number" }).references(
+      (): AnyPgColumn => comments.id,
+      { onDelete: "set null" },
+    ),
+    pinLatest: boolean("pinLatest").notNull().default(false),
     // Title words rank above description words; tags are stripped from the HTML description.
     searchVector: tsvector("searchVector").generatedAlwaysAs(
       sql`setweight(to_tsvector('simple', coalesce("title", '')), 'A') || setweight(to_tsvector('simple', regexp_replace(coalesce("description", ''), '<[^>]+>', ' ', 'g')), 'B')`,
@@ -104,6 +121,9 @@ export const cards = pgTable(
     index("card_archived_at_idx")
       .on(table.archivedAt)
       .where(sql`${table.archivedAt} is not null`),
+    index("card_pinned_comment_idx")
+      .on(table.pinnedCommentId)
+      .where(sql`${table.pinnedCommentId} is not null`),
   ],
 ).enableRLS();
 
@@ -139,6 +159,16 @@ export const cardsRelations = relations(cards, ({ one, many }) => ({
   activities: many(cardActivities),
   checklists: many(checklists),
   attachments: many(cardAttachments),
+  cover: one(cardAttachments, {
+    fields: [cards.coverAttachmentId],
+    references: [cardAttachments.id],
+    relationName: "cardCoverAttachment",
+  }),
+  pinnedComment: one(comments, {
+    fields: [cards.pinnedCommentId],
+    references: [comments.id],
+    relationName: "cardPinnedComment",
+  }),
 }));
 
 export const cardActivities = pgTable(
@@ -323,10 +353,16 @@ export const comments = pgTable(
       onDelete: "set null",
     }),
   },
-  (table) => [index("card_comments_card_id_idx").on(table.cardId)],
+  (table) => [
+    index("card_comments_card_id_idx").on(table.cardId),
+    index("card_comments_latest_idx")
+      .on(table.cardId, table.createdAt, table.id)
+      .where(sql`${table.deletedAt} is null`),
+  ],
 ).enableRLS();
 
-export const commentsRelations = relations(comments, ({ one }) => ({
+export const commentsRelations = relations(comments, ({ one, many }) => ({
+  attachments: many(commentAttachments),
   card: one(cards, {
     fields: [comments.cardId],
     references: [cards.id],
@@ -343,6 +379,32 @@ export const commentsRelations = relations(comments, ({ one }) => ({
     relationName: "commentsDeletedByUser",
   }),
 }));
+
+export const commentAttachments = pgTable(
+  "card_comment_attachment",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    commentId: bigint("commentId", { mode: "number" })
+      .notNull()
+      .references(() => comments.id, { onDelete: "cascade" }),
+    filename: varchar("filename", { length: 255 }).notNull(),
+    contentType: varchar("contentType", { length: 100 }).notNull(),
+    size: bigint("size", { mode: "number" }).notNull(),
+    s3Key: varchar("s3Key", { length: 500 }).notNull(),
+  },
+  (table) => [index("card_comment_attachment_comment_idx").on(table.commentId)],
+).enableRLS();
+
+export const commentAttachmentsRelations = relations(
+  commentAttachments,
+  ({ one }) => ({
+    comment: one(comments, {
+      fields: [commentAttachments.commentId],
+      references: [comments.id],
+    }),
+  }),
+);
 
 export const cardAttachments = pgTable(
   "card_attachment",

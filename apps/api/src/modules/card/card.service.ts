@@ -1,14 +1,20 @@
+import { createReadStream } from "node:fs";
+import { Readable } from "node:stream";
 import {
   BadRequestException,
+  HttpException,
+  HttpStatus,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  StreamableFile,
   UnauthorizedException,
 } from "@nestjs/common";
 
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
+import * as cardAttachmentRepo from "@kan/db/repository/cardAttachment.repo";
 import * as cardCommentRepo from "@kan/db/repository/cardComment.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
@@ -32,16 +38,33 @@ import {
   createCardWebhookPayload,
   sendWebhooksForWorkspace,
 } from "@kan/server/utils/webhook";
-import { generateAttachmentUrl, normalizeDescription } from "@kan/shared/utils";
+import {
+  deleteObject,
+  generateAttachmentUrl,
+  generateAvatarUrl,
+  generateUID,
+  isCardCoverType,
+  normalizeDescription,
+  readObject,
+  readObjectRange,
+  uploadObject,
+} from "@kan/shared/utils";
 
+import type { CommentUpload } from "./comment-upload.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import { publishBoardChange } from "../../common/realtime.js";
 import { resolveSlot } from "../../common/resolve-slot.util.js";
 import { db } from "../../common/session.util.js";
 import { toJson } from "../../common/to-json.util.js";
+import {
+  commentAttachmentContentType,
+  commentAttachmentFilename,
+} from "./comment-upload.js";
+import { gifFirstFrame } from "./gif-first-frame.js";
 
 const log = createLogger("card");
+const MAX_IMAGE_BYTES = 50 * 1024 * 1024;
 
 const withoutEmail = <T extends { email?: unknown }>({
   email: _email,
@@ -285,8 +308,9 @@ export class CardService {
     cardPublicId: string;
     comment: string;
     userId: string;
+    files?: CommentUpload[];
   }) {
-    const { userId } = input;
+    const { userId, files = [] } = input;
     const card = await cardRepo.getWorkspaceAndCardIdByCardPublicId(
       db,
       input.cardPublicId,
@@ -306,22 +330,38 @@ export class CardService {
 
     await assertNoNewPausedMentions(db, card.workspaceId, null, input.comment);
 
-    const newComment = await cardCommentRepo.create(db, {
-      comment: input.comment,
-      createdBy: userId,
-      cardId: card.id,
-    });
+    const attachments = await this.uploadCommentFiles(
+      input.cardPublicId,
+      card.workspaceId,
+      files,
+    );
+    const newComment = await db
+      .transaction(async (tx) => {
+        const comment = await cardCommentRepo.create(tx, {
+          comment: input.comment,
+          createdBy: userId,
+          cardId: card.id,
+        });
 
-    if (!newComment?.id)
-      throw new InternalServerErrorException(`Failed to create comment`);
+        if (!comment)
+          throw new InternalServerErrorException("Failed to create comment");
 
-    await cardActivityRepo.create(db, {
-      type: "card.updated.comment.added" as const,
-      cardId: card.id,
-      commentId: newComment.id,
-      toComment: newComment.comment,
-      createdBy: userId,
-    });
+        if (attachments.length)
+          await cardCommentRepo.addAttachments(tx, comment.id, attachments);
+        await cardActivityRepo.create(tx, {
+          type: "card.updated.comment.added",
+          cardId: card.id,
+          commentId: comment.id,
+          toComment: comment.comment,
+          createdBy: userId,
+        });
+
+        return comment;
+      })
+      .catch(async (error: unknown) => {
+        await this.deleteCommentFiles(attachments);
+        throw error;
+      });
 
     void sendMentionEmails({
       db: db,
@@ -334,7 +374,83 @@ export class CardService {
 
     publishBoardChange(card.boardId, input.cardPublicId);
 
-    return this.getComment({ ...input, commentPublicId: newComment.publicId });
+    return {
+      publicId: newComment.publicId,
+      comment: newComment.comment,
+      createdBy: newComment.createdBy,
+      createdAt: newComment.createdAt.toISOString(),
+      updatedAt: null,
+      attachments: attachments.map(
+        ({ s3Key: _key, ...attachment }) => attachment,
+      ),
+    };
+  }
+
+  private async uploadCommentFiles(
+    cardPublicId: string,
+    workspaceId: number,
+    files: CommentUpload[],
+  ) {
+    if (!files.length) return [];
+    if (files.some((file) => file.size === 0))
+      throw new BadRequestException("Comment attachments must not be empty");
+
+    const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+    if (!bucket)
+      throw new InternalServerErrorException(
+        "Attachments bucket not configured",
+      );
+    const workspace = await assertFound(
+      workspaceRepo.getById(db, workspaceId),
+      "Workspace not found",
+    );
+    const uploads = files.map((file) => {
+      const publicId = generateUID();
+      return {
+        path: file.path,
+        attachment: {
+          publicId,
+          filename: commentAttachmentFilename(file.originalname),
+          contentType: commentAttachmentContentType(file.mimetype),
+          size: file.size,
+          s3Key: `comment-attachments/${workspace.publicId}/${cardPublicId}/${publicId}`,
+        },
+      };
+    });
+    const attachments = uploads.map(({ attachment }) => attachment);
+
+    try {
+      for (const { path, attachment } of uploads) {
+        const stream = createReadStream(path);
+        try {
+          await uploadObject(
+            bucket,
+            attachment.s3Key,
+            stream,
+            attachment.contentType,
+            attachment.size,
+          );
+        } finally {
+          stream.destroy();
+        }
+      }
+    } catch (error) {
+      await this.deleteCommentFiles(attachments);
+      throw error;
+    }
+    return attachments;
+  }
+
+  private async deleteCommentFiles(attachments: { s3Key: string }[]) {
+    const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+    if (!bucket) return;
+    await Promise.all(
+      attachments.map(({ s3Key }) =>
+        deleteObject(bucket, s3Key).catch((err: unknown) => {
+          log.warn({ err }, "Unable to remove comment attachment from storage");
+        }),
+      ),
+    );
   }
 
   async getComment(input: {
@@ -370,13 +486,13 @@ export class CardService {
       createdBy: comment.createdBy,
       createdAt: comment.createdAt.toISOString(),
       updatedAt: comment.updatedAt?.toISOString() ?? null,
+      attachments: comment.attachments,
     };
   }
 
-  async updateComment(input: {
+  private async getEditableComment(input: {
     cardPublicId: string;
     commentPublicId: string;
-    comment: string;
     userId: string;
   }) {
     const { userId } = input;
@@ -412,6 +528,53 @@ export class CardService {
       workspaceId: card.workspaceId,
       type: card.boardType,
     });
+    return { card, existingComment };
+  }
+
+  async addCommentAttachments(input: {
+    cardPublicId: string;
+    commentPublicId: string;
+    files: CommentUpload[];
+    userId: string;
+  }) {
+    const { card } = await this.getEditableComment(input);
+    const attachments = await this.uploadCommentFiles(
+      input.cardPublicId,
+      card.workspaceId,
+      input.files,
+    );
+
+    try {
+      await db.transaction(async (tx) => {
+        const comment = await cardCommentRepo.lockActiveComment(
+          tx,
+          card.id,
+          input.commentPublicId,
+        );
+        if (!comment) throw new NotFoundException("Comment not found");
+        await cardCommentRepo.addAttachments(tx, comment.id, attachments);
+        await cardActivityRepo.create(tx, {
+          type: "card.updated.comment.updated",
+          cardId: card.id,
+          commentId: comment.id,
+          createdBy: input.userId,
+        });
+      });
+    } catch (error) {
+      await this.deleteCommentFiles(attachments);
+      throw error;
+    }
+    publishBoardChange(card.boardId, input.cardPublicId);
+  }
+
+  async updateComment(input: {
+    cardPublicId: string;
+    commentPublicId: string;
+    comment: string;
+    userId: string;
+  }) {
+    const { userId } = input;
+    const { card, existingComment } = await this.getEditableComment(input);
 
     await assertNoNewPausedMentions(
       db,
@@ -449,6 +612,60 @@ export class CardService {
     publishBoardChange(card.boardId, input.cardPublicId);
 
     return this.getComment(input);
+  }
+
+  async setCommentPin(input: {
+    cardPublicId: string;
+    commentPublicId: string;
+    pinned: boolean;
+    userId: string;
+  }) {
+    const card = await this.getEditableCard(input);
+    const changed = await db.transaction(async (tx) => {
+      // Take locks in the same order as comment deletion.
+      const comment = await cardCommentRepo.lockActiveComment(
+        tx,
+        card.id,
+        input.commentPublicId,
+      );
+      if (!comment) throw new NotFoundException("Comment not found");
+      if (
+        !(await cardRepo.setCommentPin(tx, card.id, comment.id, input.pinned))
+      )
+        return false;
+
+      await cardActivityRepo.create(tx, {
+        type: input.pinned
+          ? "card.updated.comment.pinned"
+          : "card.updated.comment.unpinned",
+        cardId: card.id,
+        commentId: comment.id,
+        createdBy: input.userId,
+      });
+      return true;
+    });
+    if (changed) publishBoardChange(card.boardId, input.cardPublicId);
+  }
+
+  async setPinLatest(input: {
+    cardPublicId: string;
+    enabled: boolean;
+    userId: string;
+  }) {
+    const card = await this.getEditableCard(input);
+    const changed = await db.transaction(async (tx) => {
+      if (!(await cardRepo.setPinLatest(tx, card.id, input.enabled)))
+        return false;
+      await cardActivityRepo.create(tx, {
+        type: input.enabled
+          ? "card.updated.comment.pin-latest.enabled"
+          : "card.updated.comment.pin-latest.disabled",
+        cardId: card.id,
+        createdBy: input.userId,
+      });
+      return true;
+    });
+    if (changed) publishBoardChange(card.boardId, input.cardPublicId);
   }
 
   async deleteComment(input: {
@@ -490,23 +707,27 @@ export class CardService {
       type: card.boardType,
     });
 
-    const deletedComment = await cardCommentRepo.softDelete(db, {
-      commentId: existingComment.id,
-      deletedAt: new Date(),
-      deletedBy: userId,
-    });
+    const attachments = await db.transaction(async (tx) => {
+      const deletedComment = await cardCommentRepo.softDelete(tx, {
+        commentId: existingComment.id,
+        deletedAt: new Date(),
+        deletedBy: userId,
+      });
+      if (!deletedComment) throw new NotFoundException("Comment not found");
 
-    if (!deletedComment)
-      throw new InternalServerErrorException(`Failed to delete comment`);
+      await cardRepo.setCommentPin(tx, card.id, existingComment.id, false);
 
-    await cardActivityRepo.create(db, {
-      type: "card.updated.comment.deleted" as const,
-      cardId: card.id,
-      commentId: existingComment.id,
-      createdBy: userId,
+      await cardActivityRepo.create(tx, {
+        type: "card.updated.comment.deleted",
+        cardId: card.id,
+        commentId: existingComment.id,
+        createdBy: userId,
+      });
+      return cardCommentRepo.getAttachmentKeys(tx, existingComment.id);
     });
 
     publishBoardChange(card.boardId, input.cardPublicId);
+    await this.deleteCommentFiles(attachments);
 
     return { publicId: input.commentPublicId };
   }
@@ -757,11 +978,128 @@ export class CardService {
       }),
     );
 
+    const pin = result.pinnedComment;
+    const pinnedComment = pin?.author?.image
+      ? {
+          ...pin,
+          author: {
+            ...pin.author,
+            image: await generateAvatarUrl(pin.author.image),
+          },
+        }
+      : pin;
+
     return toJson({
       ...result,
+      pinnedComment,
       attachments: attachmentsWithUrls,
       members: showEmails ? result.members : result.members.map(withoutEmail),
     });
+  }
+
+  async getAttachmentImage(input: {
+    cardPublicId: string;
+    attachmentPublicId: string;
+    animated?: boolean;
+    userId?: string;
+  }) {
+    const { card } = await this.getViewableCard(input);
+    const attachment = await cardAttachmentRepo.getActiveByCardAndPublicId(
+      db,
+      card.id,
+      input.attachmentPublicId,
+    );
+    const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+    if (!bucket || !attachment || !isCardCoverType(attachment.contentType)) {
+      throw new NotFoundException("Image not found");
+    }
+
+    try {
+      const { body, size } = await readObject(bucket, attachment.s3Key);
+      if (size === undefined || size > MAX_IMAGE_BYTES) {
+        body.destroy();
+        throw new NotFoundException("Image exceeds the preview size limit");
+      }
+
+      const type = attachment.contentType;
+      if (type !== "image/gif" || input.animated) {
+        return new StreamableFile(body, { type, length: size });
+      }
+
+      const poster = await gifFirstFrame(body);
+      if (poster) return new StreamableFile(poster, { type });
+    } catch (error) {
+      if (error instanceof NotFoundException) throw error;
+      log.warn(
+        { err: error, attachmentPublicId: attachment.publicId },
+        "Unable to read attachment image",
+      );
+    }
+    throw new NotFoundException("Image not available");
+  }
+
+  async getCommentAttachment(input: {
+    cardPublicId: string;
+    commentPublicId: string;
+    attachmentPublicId: string;
+    userId?: string;
+    range?: string;
+    preview?: boolean;
+  }) {
+    const { card } = await this.getViewableCard(input);
+    const attachment = await cardCommentRepo.getAttachment(
+      db,
+      card.id,
+      input.commentPublicId,
+      input.attachmentPublicId,
+    );
+    const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+    if (!bucket || !attachment)
+      throw new NotFoundException("Comment attachment not found");
+
+    const showPoster = input.preview && attachment.contentType === "image/gif";
+    const range =
+      !showPoster && input.range && /^bytes=(?:\d+-\d*|-\d+)$/.test(input.range)
+        ? input.range
+        : undefined;
+    try {
+      const content = await readObjectRange(bucket, attachment.s3Key, range);
+      if (showPoster) {
+        const poster = await gifFirstFrame(content.body);
+        if (!poster) throw new NotFoundException("GIF preview is unavailable");
+        return {
+          body: Readable.from([poster]),
+          size: poster.length,
+          contentRange: undefined,
+          acceptRanges: "none",
+          filename: attachment.filename,
+          contentType: attachment.contentType,
+        };
+      }
+      return {
+        ...content,
+        acceptRanges: "bytes",
+        filename: attachment.filename,
+        contentType: attachment.contentType,
+      };
+    } catch (error) {
+      if (error instanceof NotFoundException) throw error;
+      const name = error instanceof Error ? error.name : undefined;
+      if (name === "InvalidRange")
+        throw new HttpException(
+          "Range not satisfiable",
+          HttpStatus.REQUESTED_RANGE_NOT_SATISFIABLE,
+        );
+      if (name === "NoSuchKey")
+        throw new NotFoundException("Comment attachment not found");
+      log.error(
+        { err: error },
+        "Unable to read comment attachment from storage",
+      );
+      throw new InternalServerErrorException(
+        "Unable to read comment attachment",
+      );
+    }
   }
 
   async getActivities(input: {

@@ -228,6 +228,8 @@ export default function PublicBoardView() {
                               description={card.description}
                               comments={card.comments}
                               attachments={card.attachments}
+                              cover={card.cover}
+                              cardPublicId={card.publicId}
                               dueDate={card.dueDate ?? null}
                             />
                           </Link>

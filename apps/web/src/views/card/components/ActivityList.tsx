@@ -11,12 +11,14 @@ import {
   HiOutlineInboxStack,
   HiOutlinePaperClip,
   HiOutlinePencil,
+  HiOutlinePhoto,
   HiOutlinePlus,
   HiOutlineTag,
   HiOutlineTrash,
   HiOutlineUserMinus,
   HiOutlineUserPlus,
 } from "react-icons/hi2";
+import { PiPushPin, PiPushPinSlash } from "react-icons/pi";
 
 import { useGetCardActivities } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
@@ -128,6 +130,10 @@ const getActivityText = ({
     "card.updated.label.removed": t`removed a label from the card`,
     "card.updated.member.added": t`added a member to the card`,
     "card.updated.member.removed": t`removed a member from the card`,
+    "card.updated.comment.pinned": t`pinned a comment`,
+    "card.updated.comment.unpinned": t`unpinned a comment`,
+    "card.updated.comment.pin-latest.enabled": t`enabled automatic comment pinning`,
+    "card.updated.comment.pin-latest.disabled": t`disabled automatic comment pinning`,
     "card.updated.checklist.added": t`added a checklist`,
     "card.updated.checklist.renamed": t`renamed a checklist`,
     "card.updated.checklist.deleted": t`deleted a checklist`,
@@ -138,6 +144,9 @@ const getActivityText = ({
     "card.updated.checklist.item.deleted": t`deleted a checklist item`,
     "card.updated.attachment.added": t`added an attachment`,
     "card.updated.attachment.removed": t`removed an attachment`,
+    "card.updated.cover": toTitle
+      ? t`updated the card cover`
+      : t`removed the card cover`,
     "card.updated.dueDate.added": t`set the due date`,
     "card.updated.dueDate.updated": t`updated the due date`,
     "card.updated.dueDate.removed": t`removed the due date`,
@@ -337,6 +346,10 @@ const ACTIVITY_ICON_MAP: Partial<Record<ActivityType, React.ReactNode | null>> =
     "card.updated.label.removed": <HiOutlineTag />,
     "card.updated.member.added": <HiOutlineUserPlus />,
     "card.updated.member.removed": <HiOutlineUserMinus />,
+    "card.updated.comment.pinned": <PiPushPin />,
+    "card.updated.comment.unpinned": <PiPushPinSlash />,
+    "card.updated.comment.pin-latest.enabled": <PiPushPin />,
+    "card.updated.comment.pin-latest.disabled": <PiPushPinSlash />,
     "card.updated.checklist.added": <HiOutlinePlus />,
     "card.updated.checklist.renamed": <HiOutlinePencil />,
     "card.updated.checklist.deleted": <HiOutlineTrash />,
@@ -347,6 +360,7 @@ const ACTIVITY_ICON_MAP: Partial<Record<ActivityType, React.ReactNode | null>> =
     "card.updated.checklist.item.deleted": <HiOutlineTrash />,
     "card.updated.attachment.added": <HiOutlinePaperClip />,
     "card.updated.attachment.removed": <HiOutlinePaperClip />,
+    "card.updated.cover": <HiOutlinePhoto />,
     "card.updated.dueDate.added": <HiOutlineClock />,
     "card.updated.dueDate.updated": <HiOutlineClock />,
     "card.updated.dueDate.removed": <HiOutlineClock />,
@@ -374,11 +388,13 @@ const ACTIVITIES_PAGE_SIZE = 20;
 const ActivityItems = ({
   activities,
   cardPublicId,
+  canPinComments,
   isLoading,
   isViewOnly,
 }: {
   activities: CardActivities["results"];
   cardPublicId: string;
+  canPinComments?: boolean;
   isLoading: boolean;
   isViewOnly?: boolean;
 }) => {
@@ -418,8 +434,10 @@ const ActivityItems = ({
           isLoading={isLoading}
           createdAt={activity.createdAt}
           comment={activity.comment?.comment}
+          attachments={activity.comment?.attachments}
           isEdited={!!activity.comment?.updatedAt}
           isAuthor={activity.comment?.createdBy === sessionData?.user.id}
+          canPin={canPinComments}
           isViewOnly={!!isViewOnly}
         />
       );
@@ -468,12 +486,14 @@ const ActivityItems = ({
 
 const ActivityList = ({
   cardPublicId,
+  canPinComments,
   isLoading: cardIsLoading,
   order,
   recentCommentPublicIds = [],
   isViewOnly,
 }: {
   cardPublicId: string;
+  canPinComments?: boolean;
   isLoading: boolean;
   order: ActivitySortOrder;
   recentCommentPublicIds?: string[];
@@ -649,6 +669,7 @@ const ActivityList = ({
       <ActivityItems
         activities={allActivities}
         cardPublicId={cardPublicId}
+        canPinComments={canPinComments}
         isLoading={isLoading}
         isViewOnly={isViewOnly}
       />
@@ -666,6 +687,7 @@ const ActivityList = ({
       <ActivityItems
         activities={recentActivities}
         cardPublicId={cardPublicId}
+        canPinComments={canPinComments}
         isLoading={isLoading}
         isViewOnly={isViewOnly}
       />

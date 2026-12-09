@@ -5,6 +5,8 @@ import type { ActivityType } from "@kan/db/schema";
 import { cardActivities, comments } from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
+import type { DbTransaction } from "./position";
+import { commentAttachmentSelection } from "./cardComment.repo";
 import { listIndex } from "./list.repo";
 import { afterCursor, toPage } from "./pagination";
 
@@ -15,7 +17,7 @@ export const getCount = async (db: dbClient) => {
 };
 
 export const create = async (
-  db: dbClient,
+  db: dbClient | DbTransaction,
   activityInput: {
     type: ActivityType;
     cardId: number;
@@ -208,6 +210,7 @@ export const getPaginatedActivities = async (
           updatedAt: true,
           deletedAt: true,
         },
+        with: { attachments: commentAttachmentSelection },
       },
       attachment: {
         columns: {

@@ -25,6 +25,15 @@ import type {
 } from '@tanstack/react-query';
 
 import { customFetch } from './mutator/custom-fetch';
+export interface SetCardCoverDto {
+  /**
+     * @minLength 12
+     * @maxLength 12
+     * @nullable
+     */
+  attachmentPublicId: string | null;
+}
+
 export interface AttachmentResponseDtoOutput {
   publicId: string;
   filename: string;
@@ -236,6 +245,15 @@ export type BoardDetailDtoOutputMembersItem = {
   user: BoardDetailDtoOutputMembersItemUser;
 };
 
+/**
+ * @nullable
+ */
+export type BoardDetailDtoOutputListsItemCardsItemCover = {
+  publicId: string;
+  contentType: string;
+  originalFilename: string;
+} | null;
+
 export type BoardDetailDtoOutputListsItemCardsItemAttachmentsItem = {
   publicId: string;
 };
@@ -291,6 +309,8 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /** @nullable */
+  cover?: BoardDetailDtoOutputListsItemCardsItemCover;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   /** The card's members, found in the board's members. */
@@ -447,6 +467,15 @@ export type BoardBySlugDtoOutputLabelsItem = {
   colourCode: string | null;
 };
 
+/**
+ * @nullable
+ */
+export type BoardBySlugDtoOutputListsItemCardsItemCover = {
+  publicId: string;
+  contentType: string;
+  originalFilename: string;
+} | null;
+
 export type BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem = {
   publicId: string;
 };
@@ -480,6 +509,8 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /** @nullable */
+  cover?: BoardBySlugDtoOutputListsItemCardsItemCover;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
@@ -670,6 +701,51 @@ export interface CreateCardDto {
   dueDate?: string | null;
 }
 
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputCover = {
+  publicId: string;
+  contentType: string;
+  originalFilename: string;
+} | null;
+
+export type CardDetailDtoOutputPinnedCommentAttachmentsItem = {
+  publicId: string;
+  filename: string;
+  contentType: string;
+  size: number;
+};
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputPinnedCommentAuthor = {
+  id: string;
+  /** @nullable */
+  name: string | null;
+  /** @nullable */
+  image: string | null;
+} | null;
+
+/**
+ * @nullable
+ */
+export type CardDetailDtoOutputPinnedComment = {
+  publicId: string;
+  comment: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  updatedAt: string | null;
+  attachments?: CardDetailDtoOutputPinnedCommentAttachmentsItem[];
+  /** @nullable */
+  author: CardDetailDtoOutputPinnedCommentAuthor;
+} | null;
+
 export type CardDetailDtoOutputLabelsItem = {
   publicId: string;
   name: string;
@@ -784,6 +860,11 @@ export interface CardDetailDtoOutput {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   archivedAt: string | null;
+  /** @nullable */
+  cover?: CardDetailDtoOutputCover;
+  pinLatest?: boolean;
+  /** @nullable */
+  pinnedComment?: CardDetailDtoOutputPinnedComment;
   labels: CardDetailDtoOutputLabelsItem[];
   attachments: CardDetailDtoOutputAttachmentsItem[];
   checklists: CardDetailDtoOutputChecklistsItem[];
@@ -869,6 +950,13 @@ export interface CommentDto {
   comment: string;
 }
 
+export type CommentDetailResponseDtoOutputAttachmentsItem = {
+  publicId: string;
+  filename: string;
+  contentType: string;
+  size: number;
+};
+
 export interface CommentDetailResponseDtoOutput {
   publicId: string;
   comment: string;
@@ -884,6 +972,15 @@ export interface CommentDetailResponseDtoOutput {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   updatedAt: string | null;
+  attachments?: CommentDetailResponseDtoOutputAttachmentsItem[];
+}
+
+export interface SetCardCommentPinDto {
+  pinned: boolean;
+}
+
+export interface SetCardPinLatestDto {
+  enabled: boolean;
 }
 
 /**
@@ -912,6 +1009,13 @@ export type ActivitiesResponseDtoOutputResultsItemLabel = {
   name: string;
 } | null;
 
+export type ActivitiesResponseDtoOutputResultsItemCommentAttachmentsItem = {
+  publicId: string;
+  filename: string;
+  contentType: string;
+  size: number;
+};
+
 /**
  * @nullable
  */
@@ -930,6 +1034,7 @@ export type ActivitiesResponseDtoOutputResultsItemComment = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   deletedAt: string | null;
+  attachments?: ActivitiesResponseDtoOutputResultsItemCommentAttachmentsItem[];
 } | null;
 
 /**
@@ -2081,6 +2186,49 @@ export const GetPublicBoardBySlugDueDateFiltersItem = {
   'no-due-date': 'no-due-date',
 } as const;
 
+export type AddCardCommentWithAttachmentsBody = {
+  /** @maxLength 10000 */
+  comment?: string;
+  /** @minItems 1 */
+  files: (Blob | File)[];
+};
+
+export type AddCardCommentAttachmentsBody = {
+  /** @minItems 1 */
+  files: (Blob | File)[];
+};
+
+export type GetCardAttachmentImageParams = {
+  animated?: GetCardAttachmentImageAnimated;
+};
+
+export type GetCardAttachmentImageAnimated = typeof GetCardAttachmentImageAnimated[keyof typeof GetCardAttachmentImageAnimated];
+
+
+export const GetCardAttachmentImageAnimated = {
+  true: 'true',
+} as const;
+
+export type GetCardCommentAttachmentParams = {
+  /** Return the first frame of a GIF */
+  preview?: GetCardCommentAttachmentPreview;
+  download?: GetCardCommentAttachmentDownload;
+};
+
+export type GetCardCommentAttachmentPreview = typeof GetCardCommentAttachmentPreview[keyof typeof GetCardCommentAttachmentPreview];
+
+
+export const GetCardCommentAttachmentPreview = {
+  NUMBER_1: '1',
+} as const;
+
+export type GetCardCommentAttachmentDownload = typeof GetCardCommentAttachmentDownload[keyof typeof GetCardCommentAttachmentDownload];
+
+
+export const GetCardCommentAttachmentDownload = {
+  NUMBER_1: '1',
+} as const;
+
 export type GetCardActivitiesParams = {
   /**
    * Maximum number of items to return.
@@ -2196,6 +2344,111 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export type setCardCoverResponse204 = {
+  data: void
+  status: 204
+}
+
+export type setCardCoverResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type setCardCoverResponseSuccess = (setCardCoverResponse204) & {
+  headers: Headers;
+};
+export type setCardCoverResponseError = (setCardCoverResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSetCardCoverUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/attachments/cover`
+}
+
+/**
+ * @summary Set or remove the card's image cover
+ */
+export const setCardCover = async (cardPublicId: string,
+    setCardCoverDto: SetCardCoverDto, options?: Parameters<typeof customFetch>[1]): Promise<setCardCoverResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<setCardCoverResponseSuccess>(getSetCardCoverUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(setCardCoverDto)
+  }
+);}
+
+
+
+
+
+export const getSetCardCoverMutationKey = () => ['setCardCover'] as const;
+
+export const getSetCardCoverMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCardCover>>, TError,SetCardCoverMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setCardCover>>, TError,SetCardCoverMutationVariables, TContext> => {
+
+const mutationKey = getSetCardCoverMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setCardCover>>, SetCardCoverMutationVariables> = (props) => {
+          const {cardPublicId,data} = props ?? {};
+
+          return  setCardCover(cardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetCardCoverMutationResult = NonNullable<Awaited<ReturnType<typeof setCardCover>>>
+    export type SetCardCoverMutationBody = SetCardCoverDto
+    export type SetCardCoverMutationError = ApiError
+    export type SetCardCoverMutationVariables = {cardPublicId: string;data: SetCardCoverDto}
+
+    /** @summary Set or remove the card's image cover */
+export const useSetCardCover = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCardCover>>, TError,SetCardCoverMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof setCardCover>>,
+        TError,
+        SetCardCoverMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSetCardCoverMutationOptions(options), queryClient);
+    }
 
 export type uploadAttachmentResponse201 = {
   data: AttachmentResponseDtoOutput
@@ -4930,6 +5183,197 @@ export const useAddCardComment = <TError = ApiError,
       return useMutation(getAddCardCommentMutationOptions(options), queryClient);
     }
 
+export type addCardCommentWithAttachmentsResponse201 = {
+  data: CommentDetailResponseDtoOutput
+  status: 201
+}
+
+export type addCardCommentWithAttachmentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 201>
+}
+
+export type addCardCommentWithAttachmentsResponseSuccess = (addCardCommentWithAttachmentsResponse201) & {
+  headers: Headers;
+};
+export type addCardCommentWithAttachmentsResponseError = (addCardCommentWithAttachmentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddCardCommentWithAttachmentsUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/comments/with-attachments`
+}
+
+/**
+ * @summary Add a comment with files
+ */
+export const addCardCommentWithAttachments = async (cardPublicId: string,
+    addCardCommentWithAttachmentsBody: AddCardCommentWithAttachmentsBody, options?: Parameters<typeof customFetch>[1]): Promise<addCardCommentWithAttachmentsResponseSuccess> => {
+    const formData = new FormData();
+if(addCardCommentWithAttachmentsBody.comment !== undefined) {
+ formData.append(`comment`, addCardCommentWithAttachmentsBody.comment);
+ }
+addCardCommentWithAttachmentsBody.files.forEach(value => formData.append(`files`, value));
+
+  return customFetch<addCardCommentWithAttachmentsResponseSuccess>(getAddCardCommentWithAttachmentsUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getAddCardCommentWithAttachmentsMutationKey = () => ['addCardCommentWithAttachments'] as const;
+
+export const getAddCardCommentWithAttachmentsMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addCardCommentWithAttachments>>, TError,AddCardCommentWithAttachmentsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addCardCommentWithAttachments>>, TError,AddCardCommentWithAttachmentsMutationVariables, TContext> => {
+
+const mutationKey = getAddCardCommentWithAttachmentsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addCardCommentWithAttachments>>, AddCardCommentWithAttachmentsMutationVariables> = (props) => {
+          const {cardPublicId,data} = props ?? {};
+
+          return  addCardCommentWithAttachments(cardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddCardCommentWithAttachmentsMutationResult = NonNullable<Awaited<ReturnType<typeof addCardCommentWithAttachments>>>
+    export type AddCardCommentWithAttachmentsMutationBody = AddCardCommentWithAttachmentsBody
+    export type AddCardCommentWithAttachmentsMutationError = ApiError
+    export type AddCardCommentWithAttachmentsMutationVariables = {cardPublicId: string;data: AddCardCommentWithAttachmentsBody}
+
+    /** @summary Add a comment with files */
+export const useAddCardCommentWithAttachments = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addCardCommentWithAttachments>>, TError,AddCardCommentWithAttachmentsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addCardCommentWithAttachments>>,
+        TError,
+        AddCardCommentWithAttachmentsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddCardCommentWithAttachmentsMutationOptions(options), queryClient);
+    }
+
+export type addCardCommentAttachmentsResponse204 = {
+  data: void
+  status: 204
+}
+
+export type addCardCommentAttachmentsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type addCardCommentAttachmentsResponseSuccess = (addCardCommentAttachmentsResponse204) & {
+  headers: Headers;
+};
+export type addCardCommentAttachmentsResponseError = (addCardCommentAttachmentsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getAddCardCommentAttachmentsUrl = (cardPublicId: string,
+    commentPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/comments/${commentPublicId}/attachments`
+}
+
+/**
+ * @summary Attach files to an existing comment
+ */
+export const addCardCommentAttachments = async (cardPublicId: string,
+    commentPublicId: string,
+    addCardCommentAttachmentsBody: AddCardCommentAttachmentsBody, options?: Parameters<typeof customFetch>[1]): Promise<addCardCommentAttachmentsResponseSuccess> => {
+    const formData = new FormData();
+addCardCommentAttachmentsBody.files.forEach(value => formData.append(`files`, value));
+
+  return customFetch<addCardCommentAttachmentsResponseSuccess>(getAddCardCommentAttachmentsUrl(cardPublicId,commentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST'
+    ,
+    body: formData
+  }
+);}
+
+
+
+
+
+export const getAddCardCommentAttachmentsMutationKey = () => ['addCardCommentAttachments'] as const;
+
+export const getAddCardCommentAttachmentsMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addCardCommentAttachments>>, TError,AddCardCommentAttachmentsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addCardCommentAttachments>>, TError,AddCardCommentAttachmentsMutationVariables, TContext> => {
+
+const mutationKey = getAddCardCommentAttachmentsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addCardCommentAttachments>>, AddCardCommentAttachmentsMutationVariables> = (props) => {
+          const {cardPublicId,commentPublicId,data} = props ?? {};
+
+          return  addCardCommentAttachments(cardPublicId,commentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddCardCommentAttachmentsMutationResult = NonNullable<Awaited<ReturnType<typeof addCardCommentAttachments>>>
+    export type AddCardCommentAttachmentsMutationBody = AddCardCommentAttachmentsBody
+    export type AddCardCommentAttachmentsMutationError = ApiError
+    export type AddCardCommentAttachmentsMutationVariables = {cardPublicId: string;commentPublicId: string;data: AddCardCommentAttachmentsBody}
+
+    /** @summary Attach files to an existing comment */
+export const useAddCardCommentAttachments = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addCardCommentAttachments>>, TError,AddCardCommentAttachmentsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addCardCommentAttachments>>,
+        TError,
+        AddCardCommentAttachmentsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddCardCommentAttachmentsMutationOptions(options), queryClient);
+    }
+
 export type getCardCommentResponse200 = {
   data: CommentDetailResponseDtoOutput
   status: 200
@@ -5254,6 +5698,218 @@ export const useDeleteCardComment = <TError = ApiError,
         TContext
       > => {
       return useMutation(getDeleteCardCommentMutationOptions(options), queryClient);
+    }
+
+export type setCardCommentPinResponse204 = {
+  data: void
+  status: 204
+}
+
+export type setCardCommentPinResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type setCardCommentPinResponseSuccess = (setCardCommentPinResponse204) & {
+  headers: Headers;
+};
+export type setCardCommentPinResponseError = (setCardCommentPinResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSetCardCommentPinUrl = (cardPublicId: string,
+    commentPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/comments/${commentPublicId}/pin`
+}
+
+/**
+ * @summary Pin or unpin a comment on its card
+ */
+export const setCardCommentPin = async (cardPublicId: string,
+    commentPublicId: string,
+    setCardCommentPinDto: SetCardCommentPinDto, options?: Parameters<typeof customFetch>[1]): Promise<setCardCommentPinResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<setCardCommentPinResponseSuccess>(getSetCardCommentPinUrl(cardPublicId,commentPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(setCardCommentPinDto)
+  }
+);}
+
+
+
+
+
+export const getSetCardCommentPinMutationKey = () => ['setCardCommentPin'] as const;
+
+export const getSetCardCommentPinMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCardCommentPin>>, TError,SetCardCommentPinMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setCardCommentPin>>, TError,SetCardCommentPinMutationVariables, TContext> => {
+
+const mutationKey = getSetCardCommentPinMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setCardCommentPin>>, SetCardCommentPinMutationVariables> = (props) => {
+          const {cardPublicId,commentPublicId,data} = props ?? {};
+
+          return  setCardCommentPin(cardPublicId,commentPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetCardCommentPinMutationResult = NonNullable<Awaited<ReturnType<typeof setCardCommentPin>>>
+    export type SetCardCommentPinMutationBody = SetCardCommentPinDto
+    export type SetCardCommentPinMutationError = ApiError
+    export type SetCardCommentPinMutationVariables = {cardPublicId: string;commentPublicId: string;data: SetCardCommentPinDto}
+
+    /** @summary Pin or unpin a comment on its card */
+export const useSetCardCommentPin = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCardCommentPin>>, TError,SetCardCommentPinMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof setCardCommentPin>>,
+        TError,
+        SetCardCommentPinMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSetCardCommentPinMutationOptions(options), queryClient);
+    }
+
+export type setCardPinLatestResponse204 = {
+  data: void
+  status: 204
+}
+
+export type setCardPinLatestResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type setCardPinLatestResponseSuccess = (setCardPinLatestResponse204) & {
+  headers: Headers;
+};
+export type setCardPinLatestResponseError = (setCardPinLatestResponseDefault) & {
+  headers: Headers;
+};
+
+export const getSetCardPinLatestUrl = (cardPublicId: string,) => {
+
+
+
+
+  return `/cards/${cardPublicId}/comments/pin-latest`
+}
+
+/**
+ * @summary Automatically pin the newest comment on a card
+ */
+export const setCardPinLatest = async (cardPublicId: string,
+    setCardPinLatestDto: SetCardPinLatestDto, options?: Parameters<typeof customFetch>[1]): Promise<setCardPinLatestResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<setCardPinLatestResponseSuccess>(getSetCardPinLatestUrl(cardPublicId),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(setCardPinLatestDto)
+  }
+);}
+
+
+
+
+
+export const getSetCardPinLatestMutationKey = () => ['setCardPinLatest'] as const;
+
+export const getSetCardPinLatestMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCardPinLatest>>, TError,SetCardPinLatestMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setCardPinLatest>>, TError,SetCardPinLatestMutationVariables, TContext> => {
+
+const mutationKey = getSetCardPinLatestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setCardPinLatest>>, SetCardPinLatestMutationVariables> = (props) => {
+          const {cardPublicId,data} = props ?? {};
+
+          return  setCardPinLatest(cardPublicId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetCardPinLatestMutationResult = NonNullable<Awaited<ReturnType<typeof setCardPinLatest>>>
+    export type SetCardPinLatestMutationBody = SetCardPinLatestDto
+    export type SetCardPinLatestMutationError = ApiError
+    export type SetCardPinLatestMutationVariables = {cardPublicId: string;data: SetCardPinLatestDto}
+
+    /** @summary Automatically pin the newest comment on a card */
+export const useSetCardPinLatest = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setCardPinLatest>>, TError,SetCardPinLatestMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof setCardPinLatest>>,
+        TError,
+        SetCardPinLatestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSetCardPinLatestMutationOptions(options), queryClient);
     }
 
 export type addCardLabelResponse204 = {
@@ -5639,6 +6295,323 @@ export const useRemoveCardMember = <TError = ApiError,
       > => {
       return useMutation(getRemoveCardMemberMutationOptions(options), queryClient);
     }
+
+export type getCardAttachmentImageResponse200ImageAvif = {
+  data: Blob
+  status: 200
+}
+
+export type getCardAttachmentImageResponse200ImageGif = {
+  data: Blob
+  status: 200
+}
+
+export type getCardAttachmentImageResponse200ImageJpeg = {
+  data: Blob
+  status: 200
+}
+
+export type getCardAttachmentImageResponse200ImagePng = {
+  data: Blob
+  status: 200
+}
+
+export type getCardAttachmentImageResponse200ImageWebp = {
+  data: Blob
+  status: 200
+}
+
+export type getCardAttachmentImageResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getCardAttachmentImageResponseSuccess = (getCardAttachmentImageResponse200ImageAvif | getCardAttachmentImageResponse200ImageGif | getCardAttachmentImageResponse200ImageJpeg | getCardAttachmentImageResponse200ImagePng | getCardAttachmentImageResponse200ImageWebp) & {
+  headers: Headers;
+};
+export type getCardAttachmentImageResponseError = (getCardAttachmentImageResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetCardAttachmentImageUrl = (cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/cards/${cardPublicId}/attachments/${attachmentPublicId}/image?${stringifiedParams}` : `/cards/${cardPublicId}/attachments/${attachmentPublicId}/image`
+}
+
+/**
+ * @summary Get an attachment image or the first frame of a GIF
+ */
+export const getCardAttachmentImage = async (cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams, options?: Parameters<typeof customFetch>[1]): Promise<getCardAttachmentImageResponseSuccess> => {
+
+  return customFetch<getCardAttachmentImageResponseSuccess>(getGetCardAttachmentImageUrl(cardPublicId,attachmentPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCardAttachmentImageQueryKey = (cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams,) => {
+    return [
+    `/cards/${cardPublicId}/attachments/${attachmentPublicId}/image`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetCardAttachmentImageQueryOptions = <TData = Awaited<ReturnType<typeof getCardAttachmentImage>>, TError = ApiError>(cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardAttachmentImage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCardAttachmentImageQueryKey(cardPublicId,attachmentPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCardAttachmentImage>>> = ({ signal }) => getCardAttachmentImage(cardPublicId,attachmentPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: cardPublicId !== null && cardPublicId !== undefined && attachmentPublicId !== null && attachmentPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCardAttachmentImage>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCardAttachmentImageQueryResult = NonNullable<Awaited<ReturnType<typeof getCardAttachmentImage>>>
+export type GetCardAttachmentImageQueryError = ApiError
+
+
+/** @summary Get an attachment image or the first frame of a GIF */
+export function useGetCardAttachmentImage<TData = Awaited<ReturnType<typeof getCardAttachmentImage>>, TError = ApiError>(
+ cardPublicId: string,
+    attachmentPublicId: string,
+    params: undefined |  GetCardAttachmentImageParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardAttachmentImage>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCardAttachmentImage>>,
+          TError,
+          Awaited<ReturnType<typeof getCardAttachmentImage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get an attachment image or the first frame of a GIF */
+export function useGetCardAttachmentImage<TData = Awaited<ReturnType<typeof getCardAttachmentImage>>, TError = ApiError>(
+ cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardAttachmentImage>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCardAttachmentImage>>,
+          TError,
+          Awaited<ReturnType<typeof getCardAttachmentImage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get an attachment image or the first frame of a GIF */
+export function useGetCardAttachmentImage<TData = Awaited<ReturnType<typeof getCardAttachmentImage>>, TError = ApiError>(
+ cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardAttachmentImage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get an attachment image or the first frame of a GIF */
+export function useGetCardAttachmentImage<TData = Awaited<ReturnType<typeof getCardAttachmentImage>>, TError = ApiError>(
+ cardPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardAttachmentImageParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardAttachmentImage>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCardAttachmentImageQueryOptions(cardPublicId,attachmentPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getCardCommentAttachmentResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type getCardCommentAttachmentResponse206 = {
+  data: Blob
+  status: 206
+}
+
+export type getCardCommentAttachmentResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200 | 206>
+}
+
+export type getCardCommentAttachmentResponseSuccess = (getCardCommentAttachmentResponse200 | getCardCommentAttachmentResponse206) & {
+  headers: Headers;
+};
+export type getCardCommentAttachmentResponseError = (getCardCommentAttachmentResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetCardCommentAttachmentUrl = (cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/cards/${cardPublicId}/comments/${commentPublicId}/attachments/${attachmentPublicId}?${stringifiedParams}` : `/cards/${cardPublicId}/comments/${commentPublicId}/attachments/${attachmentPublicId}`
+}
+
+/**
+ * @summary Preview or download a comment attachment
+ */
+export const getCardCommentAttachment = async (cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams, options?: Parameters<typeof customFetch>[1]): Promise<getCardCommentAttachmentResponseSuccess> => {
+
+  return customFetch<getCardCommentAttachmentResponseSuccess>(getGetCardCommentAttachmentUrl(cardPublicId,commentPublicId,attachmentPublicId,params),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCardCommentAttachmentQueryKey = (cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams,) => {
+    return [
+    `/cards/${cardPublicId}/comments/${commentPublicId}/attachments/${attachmentPublicId}`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetCardCommentAttachmentQueryOptions = <TData = Awaited<ReturnType<typeof getCardCommentAttachment>>, TError = ApiError>(cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardCommentAttachment>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCardCommentAttachmentQueryKey(cardPublicId,commentPublicId,attachmentPublicId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCardCommentAttachment>>> = ({ signal }) => getCardCommentAttachment(cardPublicId,commentPublicId,attachmentPublicId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: cardPublicId !== null && cardPublicId !== undefined && commentPublicId !== null && commentPublicId !== undefined && attachmentPublicId !== null && attachmentPublicId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCardCommentAttachment>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCardCommentAttachmentQueryResult = NonNullable<Awaited<ReturnType<typeof getCardCommentAttachment>>>
+export type GetCardCommentAttachmentQueryError = ApiError
+
+
+/** @summary Preview or download a comment attachment */
+export function useGetCardCommentAttachment<TData = Awaited<ReturnType<typeof getCardCommentAttachment>>, TError = ApiError>(
+ cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params: undefined |  GetCardCommentAttachmentParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardCommentAttachment>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCardCommentAttachment>>,
+          TError,
+          Awaited<ReturnType<typeof getCardCommentAttachment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Preview or download a comment attachment */
+export function useGetCardCommentAttachment<TData = Awaited<ReturnType<typeof getCardCommentAttachment>>, TError = ApiError>(
+ cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardCommentAttachment>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCardCommentAttachment>>,
+          TError,
+          Awaited<ReturnType<typeof getCardCommentAttachment>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Preview or download a comment attachment */
+export function useGetCardCommentAttachment<TData = Awaited<ReturnType<typeof getCardCommentAttachment>>, TError = ApiError>(
+ cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardCommentAttachment>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Preview or download a comment attachment */
+export function useGetCardCommentAttachment<TData = Awaited<ReturnType<typeof getCardCommentAttachment>>, TError = ApiError>(
+ cardPublicId: string,
+    commentPublicId: string,
+    attachmentPublicId: string,
+    params?: GetCardCommentAttachmentParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCardCommentAttachment>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCardCommentAttachmentQueryOptions(cardPublicId,commentPublicId,attachmentPublicId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type getCardActivitiesResponse200 = {
   data: ActivitiesResponseDtoOutput

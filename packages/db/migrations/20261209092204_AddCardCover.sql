@@ -1,0 +1,3 @@
+ALTER TYPE "public"."card_activity_type" ADD VALUE 'card.updated.cover' BEFORE 'card.updated.dueDate.added';--> statement-breakpoint
+ALTER TABLE "card" ADD COLUMN "coverAttachmentId" bigint;--> statement-breakpoint
+ALTER TABLE "card" ADD CONSTRAINT "card_coverAttachmentId_card_attachment_id_fk" FOREIGN KEY ("coverAttachmentId") REFERENCES "public"."card_attachment"("id") ON DELETE set null ON UPDATE no action;

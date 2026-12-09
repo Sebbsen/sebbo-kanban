@@ -37,6 +37,7 @@ import { generateUID, normalizeDescription } from "@kan/shared/utils";
 
 import * as boardMemberRepo from "./boardMember.repo";
 import { activeCard } from "./card.repo";
+import { activeCover, coverColumns } from "./cardAttachment.repo";
 
 export const getCount = async (db: dbClient) => {
   const result = await db
@@ -354,6 +355,7 @@ export const getByPublicId = async (
               cardNumber: true,
             },
             with: {
+              cover: { columns: coverColumns },
               labels: {
                 with: { label: { columns: { publicId: true } } },
               },
@@ -577,12 +579,14 @@ export const getByPublicId = async (
       cards: list.cards.map((card, index) => {
         const {
           id: _id,
+          cover,
           labels: cardLabels,
           members: cardMembersOnCard,
           ...cardWithoutId
         } = card;
         return {
           ...cardWithoutId,
+          cover: activeCover(cover),
           index: indexes.get(card.publicId) ?? index,
           ...(filters.cardView === "summary" && {
             summary: summaryByCardId.get(card.id),
@@ -664,6 +668,7 @@ export const getBySlug = async (
               cardNumber: true,
             },
             with: {
+              cover: { columns: coverColumns },
               labels: {
                 with: { label: { columns: { publicId: true } } },
               },
@@ -746,15 +751,18 @@ export const getBySlug = async (
     lists: board.lists.map((list) => ({
       ...list,
       index: board.allLists.findIndex((l) => l.publicId === list.publicId),
-      cards: list.cards.map(({ labels: cardLabels, ...card }, index) => ({
-        ...card,
-        index: indexes.get(card.publicId) ?? index,
-        checklists: withIndex(card.checklists).map((checklist) => ({
-          ...checklist,
-          items: withIndex(checklist.items),
-        })),
-        labelPublicIds: cardLabels.map(({ label }) => label.publicId),
-      })),
+      cards: list.cards.map(
+        ({ labels: cardLabels, cover, ...card }, index) => ({
+          ...card,
+          cover: activeCover(cover),
+          index: indexes.get(card.publicId) ?? index,
+          checklists: withIndex(card.checklists).map((checklist) => ({
+            ...checklist,
+            items: withIndex(checklist.items),
+          })),
+          labelPublicIds: cardLabels.map(({ label }) => label.publicId),
+        }),
+      ),
     })),
   };
 

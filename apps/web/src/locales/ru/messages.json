@@ -6,7 +6,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        161
+        246
       ]
     ],
     "translation": " (отредактировано)"
@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        418
       ]
     ],
     "translation": "{0} | {1}"
@@ -558,11 +558,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        612
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        223
+        233
       ]
     ],
     "translation": "Активность"
@@ -711,11 +711,11 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        193
+        292
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        94
+        131
       ]
     ],
     "translation": "Добавить комментарий..."
@@ -852,7 +852,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        103
       ]
     ],
     "translation": "добавлено {0} меток: <0>{labelList}</0>"
@@ -876,7 +876,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        137
       ]
     ],
     "translation": "добавлен чек-лист"
@@ -888,7 +888,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        140
       ]
     ],
     "translation": "добавлен элемент чек-листа"
@@ -900,7 +900,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        129
       ]
     ],
     "translation": "добавлена метка на карточку"
@@ -912,7 +912,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        131
       ]
     ],
     "translation": "добавлен участник в карточку"
@@ -924,7 +924,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        145
       ]
     ],
     "translation": "добавлено вложение"
@@ -940,7 +940,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        288
       ]
     ],
     "translation": "добавлено вложение <0>{0}</0>"
@@ -956,7 +956,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        218
       ]
     ],
     "translation": "добавлен чек-лист <0>{0}</0>"
@@ -972,7 +972,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        242
       ]
     ],
     "translation": "добавлен элемент чек-листа <0>{0}</0>"
@@ -988,7 +988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        202
       ]
     ],
     "translation": "добавлена метка <0>{0}</0>"
@@ -1532,7 +1532,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        153
       ]
     ],
     "translation": "архивировал(а) карточку"
@@ -1700,7 +1700,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        182
       ]
     ],
     "translation": "назначено <0>{0}</0> на карточку"
@@ -1729,6 +1729,18 @@
       [
         "src/views/board/components/NewCardForm.tsx",
         619
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        197
+      ],
+      [
+        "src/views/card/components/NewCommentForm.tsx",
+        178
+      ],
+      [
+        "src/views/card/components/NewCommentForm.tsx",
+        181
       ]
     ],
     "translation": "Прикрепить файлы"
@@ -1991,7 +2003,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        418
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2801,7 +2813,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        203
+        302
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -2885,7 +2897,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        418
       ]
     ],
     "translation": "Карточка"
@@ -2965,11 +2977,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        482
       ],
       [
         "src/views/card/index.tsx",
-        479
+        553
       ]
     ],
     "translation": "Карточка не найдена"
@@ -3033,7 +3045,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        42
+        43
       ]
     ],
     "translation": "URL карточки скопирован в буфер обмена"
@@ -3121,11 +3133,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        313
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        327
       ]
     ],
     "translation": "изменил(а) срок выполнения на <0>{formattedDate}</0>"
@@ -3330,7 +3342,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        473
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3338,7 +3350,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        135
+        136
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3415,7 +3427,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        169
+        254
       ]
     ],
     "translation": "Параметры комментария"
@@ -3484,7 +3496,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        142
       ]
     ],
     "translation": "завершил(а) пункт контрольного списка"
@@ -3500,7 +3512,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        259
       ]
     ],
     "translation": "завершён пункт контрольного списка <0>{0}</0>"
@@ -3936,6 +3948,22 @@
     ],
     "translation": "Основные функции"
   },
+  "IF7RiR": {
+    "message": "Cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        119
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        147
+      ]
+    ],
+    "translation": "Обложка"
+  },
   "b9XOHo": {
     "message": "Create {0}",
     "placeholders": {
@@ -4191,7 +4219,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        125
       ]
     ],
     "translation": "создал(а) карточку"
@@ -4582,7 +4610,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        122
+        207
       ]
     ],
     "translation": "Удалить комментарий"
@@ -4650,7 +4678,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        139
       ]
     ],
     "translation": "удалил(а) чек-лист"
@@ -4662,7 +4690,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        144
       ]
     ],
     "translation": "удалил(а) элемент чек-листа"
@@ -4678,7 +4706,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        234
       ]
     ],
     "translation": "удалил(а) чек-лист <0>{0}</0>"
@@ -4694,7 +4722,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        277
       ]
     ],
     "translation": "удалил(а) элемент чек-листа <0>{0}</0>"
@@ -4722,6 +4750,18 @@
       ]
     ],
     "translation": "Рабочее пространство назначения"
+  },
+  "FgZNZi": {
+    "message": "disabled automatic comment pinning",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        136
+      ]
+    ],
+    "translation": "отключил(а) автоматическое закрепление комментариев"
   },
   "Odv3J6": {
     "message": "Disconnect GitHub",
@@ -4960,6 +5000,38 @@
     ],
     "translation": "Готово"
   },
+  "qnTwse": {
+    "message": "Download {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        179
+      ],
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        180
+      ]
+    ],
+    "translation": "Скачать {filename}"
+  },
+  "3YP_Ra": {
+    "message": "Download all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        131
+      ]
+    ],
+    "translation": "Скачать всё"
+  },
   "R3FsF4": {
     "message": "Download failed",
     "placeholders": {},
@@ -4967,7 +5039,11 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        144
+        160
+      ],
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        107
       ]
     ],
     "translation": "Не удалось загрузить"
@@ -4991,7 +5067,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        147
+        155
       ]
     ],
     "translation": "Срок выполнения"
@@ -5141,7 +5217,7 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        113
+        188
       ]
     ],
     "translation": "Редактировать комментарий"
@@ -5293,6 +5369,30 @@
       ]
     ],
     "translation": "Видимость email"
+  },
+  "LCl3An": {
+    "message": "Empty files cannot be attached.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-file-validation.ts",
+        5
+      ]
+    ],
+    "translation": "Нельзя прикреплять пустые файлы."
+  },
+  "3ro5iB": {
+    "message": "enabled automatic comment pinning",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        135
+      ]
+    ],
+    "translation": "включил(а) автоматическое закрепление комментариев"
   },
   "bFREhu": {
     "message": "End of list",
@@ -5911,6 +6011,14 @@
       [
         "src/views/card/components/AttachmentUpload.tsx",
         45
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        93
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        126
       ]
     ],
     "translation": "Не удалось загрузить вложение. Пожалуйста, попробуйте ещё раз."
@@ -6894,6 +7002,22 @@
     ],
     "translation": "Идеи по улучшению этой страницы..."
   },
+  "hG89Ed": {
+    "message": "Image",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        48
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        130
+      ]
+    ],
+    "translation": "Изображение"
+  },
   "l3s5ri": {
     "message": "Import",
     "placeholders": {},
@@ -7475,7 +7599,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        135
       ]
     ],
     "translation": "Метки"
@@ -7700,7 +7824,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        40
+        41
       ],
       [
         "src/views/public/board/index.tsx",
@@ -7720,7 +7844,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        126
       ]
     ],
     "translation": "Список"
@@ -7792,7 +7916,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        683
       ]
     ],
     "translation": "Загрузить ещё действия"
@@ -7816,7 +7940,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        683
       ]
     ],
     "translation": "Загрузка..."
@@ -7930,7 +8054,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        143
       ]
     ],
     "translation": "отметил элемент контрольного списка как невыполненный"
@@ -7946,7 +8070,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        268
       ]
     ],
     "translation": "отметил элемент контрольного списка <0>{0}</0> как невыполненный"
@@ -8034,11 +8158,15 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        56
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        89
+      ],
+      [
+        "src/views/card/index.tsx",
+        204
       ],
       [
         "src/views/members/index.tsx",
@@ -8106,7 +8234,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        145
       ],
       [
         "src/views/members/index.tsx",
@@ -8287,7 +8415,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        170
       ]
     ],
     "translation": "переместил(а) карточку из <0>{0}</0> в<1>{1}</1>"
@@ -8299,7 +8427,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        128
       ]
     ],
     "translation": "переместил(а) карточку в другой список"
@@ -8752,7 +8880,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        145
+        161
       ]
     ],
     "translation": "Для этого вложения нет доступной ссылки для скачивания."
@@ -9288,7 +9416,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        150
+        235
       ],
       [
         "src/views/card/components/memberOptions.tsx",
@@ -9464,6 +9592,58 @@
       ]
     ],
     "translation": "Выберите тариф, чтобы начать. Все платные тарифы включают 14-дневный бесплатный пробный период."
+  },
+  "FxH3BF": {
+    "message": "Pin comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Comment.tsx",
+        169
+      ]
+    ],
+    "translation": "Закрепить комментарий"
+  },
+  "Z6rthj": {
+    "message": "Pin latest comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        639
+      ]
+    ],
+    "translation": "Закреплять последний комментарий"
+  },
+  "vePFAY": {
+    "message": "pinned a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        133
+      ]
+    ],
+    "translation": "закрепил(а) комментарий"
+  },
+  "j_IIQy": {
+    "message": "Pinned comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/index.tsx",
+        165
+      ],
+      [
+        "src/views/card/index.tsx",
+        171
+      ]
+    ],
+    "translation": "Закреплённый комментарий"
   },
   "GdgCoi": {
     "message": "Plan",
@@ -9692,11 +9872,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        508
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        77
+        88
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
@@ -9715,8 +9895,12 @@
         97
       ],
       [
+        "src/views/card/components/comment-attachments.tsx",
+        108
+      ],
+      [
         "src/views/card/components/Comment.tsx",
-        92
+        113
       ],
       [
         "src/views/card/components/DeleteCardConfirmation.tsx",
@@ -9756,15 +9940,19 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        46
+        87
+      ],
+      [
+        "src/views/card/hooks/use-comment-pin.ts",
+        23
       ],
       [
         "src/views/card/index.tsx",
-        238
+        302
       ],
       [
         "src/views/card/index.tsx",
-        252
+        316
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9863,6 +10051,10 @@
         179
       ],
       [
+        "src/views/card/components/card-cover-picker.tsx",
+        63
+      ],
+      [
         "src/views/card/components/Dropdown.tsx",
         60
       ],
@@ -9876,7 +10068,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        49
+        50
       ],
       [
         "src/views/public/board/index.tsx",
@@ -10200,6 +10392,18 @@
     ],
     "translation": "Удалить"
   },
+  "xhcj8E": {
+    "message": "Remove cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        138
+      ]
+    ],
+    "translation": "Удалить обложку"
+  },
   "WliI9l": {
     "message": "Remove due date",
     "placeholders": {},
@@ -10220,6 +10424,10 @@
       [
         "src/views/board/components/NewCardForm.tsx",
         637
+      ],
+      [
+        "src/views/card/components/NewCommentForm.tsx",
+        146
       ]
     ],
     "translation": "Удалить файл"
@@ -10274,7 +10482,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        117
       ]
     ],
     "translation": "удалено {0} меток: <0>{labelList}</0>"
@@ -10286,7 +10494,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        130
       ]
     ],
     "translation": "удалена метка с карточки"
@@ -10298,7 +10506,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        132
       ]
     ],
     "translation": "удалён участник из карточки"
@@ -10310,7 +10518,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        146
       ]
     ],
     "translation": "удалено вложение"
@@ -10326,7 +10534,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        298
       ]
     ],
     "translation": "удалено вложение <0>{0}</0>"
@@ -10354,10 +10562,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        210
       ]
     ],
     "translation": "удалена метка <0>{0}</0>"
+  },
+  "Df_U0i": {
+    "message": "removed the card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        149
+      ]
+    ],
+    "translation": "удалил обложку карточки"
   },
   "aHRWVI": {
     "message": "removed the due date",
@@ -10366,11 +10586,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        152
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        334
       ]
     ],
     "translation": "удалена дата выполнения"
@@ -10382,7 +10602,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        138
       ]
     ],
     "translation": "переименован чек-лист"
@@ -10398,7 +10618,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        226
       ]
     ],
     "translation": "переименован чек-лист <0>{0}</0>"
@@ -10414,7 +10634,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        250
       ]
     ],
     "translation": "переименован пункт чек-листа в <0>{0}</0>"
@@ -10636,7 +10856,7 @@
       ],
       [
         "src/views/card/components/Comment.tsx",
-        210
+        309
       ],
       [
         "src/views/settings/components/Avatar.tsx",
@@ -10968,7 +11188,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        179
       ]
     ],
     "translation": "самостоятельно назначил(а) карточку"
@@ -11132,7 +11352,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        150
       ]
     ],
     "translation": "установить срок"
@@ -11704,7 +11924,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        69
+        106
       ]
     ],
     "translation": "Отправить"
@@ -11716,7 +11936,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        101
+        192
       ]
     ],
     "translation": "Отправить комментарий"
@@ -12397,7 +12617,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        488
       ]
     ],
     "translation": "Эта карточка в архиве."
@@ -12851,7 +13071,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        45
+        86
       ]
     ],
     "translation": "Не удалось добавить комментарий"
@@ -12863,7 +13083,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        315
       ]
     ],
     "translation": "Не удалось добавить метку"
@@ -12927,7 +13147,7 @@
       ],
       [
         "src/views/public/board/CardModal.tsx",
-        47
+        48
       ],
       [
         "src/views/public/board/index.tsx",
@@ -13019,7 +13239,7 @@
     "origin": [
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
-        76
+        87
       ]
     ],
     "translation": "Не удалось удалить вложение"
@@ -13103,7 +13323,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        507
       ]
     ],
     "translation": "Не удалось загрузить действия"
@@ -13280,7 +13500,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        237
+        301
       ]
     ],
     "translation": "Не удалось обновить карточку"
@@ -13316,10 +13536,26 @@
     "origin": [
       [
         "src/views/card/components/Comment.tsx",
-        91
+        112
+      ],
+      [
+        "src/views/card/hooks/use-comment-pin.ts",
+        22
       ]
     ],
     "translation": "Не удалось обновить комментарий"
+  },
+  "KLV1M-": {
+    "message": "Unable to update cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        62
+      ]
+    ],
+    "translation": "Не удалось обновить обложку"
   },
   "C56tim": {
     "message": "Unable to update due date",
@@ -13424,7 +13660,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        496
       ]
     ],
     "translation": "Вернуть из архива"
@@ -13464,7 +13700,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        154
       ]
     ],
     "translation": "вернул(а) карточку из архива"
@@ -13480,7 +13716,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        193
       ]
     ],
     "translation": "<0>{0}</0> был(а) удалён(а) из карточки"
@@ -13492,7 +13728,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        190
       ]
     ],
     "translation": "Пользователь удалил себя из карточки"
@@ -13691,6 +13927,38 @@
     "translation": "Неограниченное количество мест и расширенные функции для развивающихся команд.",
     "obsolete": true
   },
+  "SefT_9": {
+    "message": "Unpin comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Comment.tsx",
+        169
+      ],
+      [
+        "src/views/card/index.tsx",
+        176
+      ],
+      [
+        "src/views/card/index.tsx",
+        177
+      ]
+    ],
+    "translation": "Открепить комментарий"
+  },
+  "ia1ROQ": {
+    "message": "unpinned a comment",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        134
+      ]
+    ],
+    "translation": "открепил(а) комментарий"
+  },
   "SMaFdc": {
     "message": "Unsubscribe",
     "placeholders": {},
@@ -13755,10 +14023,22 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        141
       ]
     ],
     "translation": "обновил(а) элемент контрольного списка"
+  },
+  "ruoR23": {
+    "message": "updated the card cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        148
+      ]
+    ],
+    "translation": "обновил обложку карточки"
   },
   "tGwwnq": {
     "message": "updated the description",
@@ -13767,7 +14047,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        127
       ]
     ],
     "translation": "обновил(а) описание"
@@ -13779,7 +14059,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        151
       ]
     ],
     "translation": "обновил(а) срок выполнения"
@@ -13791,7 +14071,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        126
       ]
     ],
     "translation": "обновил(а) заголовок"
@@ -13807,7 +14087,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        162
       ]
     ],
     "translation": "обновил(а) заголовок на <0>{0}</0>"
@@ -13870,6 +14150,18 @@
     ],
     "translation": "Обновите свой тарифный план"
   },
+  "xU7nw0": {
+    "message": "Upload cover",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        124
+      ]
+    ],
+    "translation": "Загрузить обложку"
+  },
   "b3Thhd": {
     "message": "Upload failed",
     "placeholders": {},
@@ -13878,9 +14170,33 @@
       [
         "src/views/card/components/AttachmentUpload.tsx",
         44
+      ],
+      [
+        "src/views/card/components/card-cover-picker.tsx",
+        92
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        125
+      ],
+      [
+        "src/views/card/components/Comment.tsx",
+        147
       ]
     ],
     "translation": "Ошибка загрузки"
+  },
+  "GxkJXS": {
+    "message": "Uploading...",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/Comment.tsx",
+        323
+      ]
+    ],
+    "translation": "Загрузка..."
   },
   "BBUDfW": {
     "message": "Urgent",
@@ -14037,6 +14353,22 @@
       ]
     ],
     "translation": "Видео"
+  },
+  "4bzlcu": {
+    "message": "View {0}",
+    "placeholders": {
+      "0": [
+        "attachment.originalFilename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/AttachmentThumbnails.tsx",
+        409
+      ]
+    ],
+    "translation": "Открыть {0}"
   },
   "FmfJjN": {
     "message": "View and manage your API keys.",

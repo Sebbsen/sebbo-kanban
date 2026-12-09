@@ -6,10 +6,12 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { HiXMark } from "react-icons/hi2";
 import { IoChevronForwardSharp } from "react-icons/io5";
+import { PiPushPin, PiPushPinFill, PiPushPinSlash } from "react-icons/pi";
 
 import { useAddCardLabel, useGetCard } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 
+import AttachmentImage from "~/components/attachment-image";
 import Button from "~/components/Button";
 import Editor from "~/components/Editor";
 import FeedbackModal from "~/components/FeedbackModal";
@@ -39,7 +41,9 @@ import ActivityList from "./components/ActivityList";
 import { ActivitySortOrderToggle } from "./components/ActivitySortOrderToggle";
 import { AttachmentThumbnails } from "./components/AttachmentThumbnails";
 import { AttachmentUpload } from "./components/AttachmentUpload";
+import CardCoverPicker from "./components/card-cover-picker";
 import Checklists from "./components/Checklists";
+import Comment from "./components/Comment";
 import { DeleteCardConfirmation } from "./components/DeleteCardConfirmation";
 import { DeleteChecklistConfirmation } from "./components/DeleteChecklistConfirmation";
 import { DeleteCommentConfirmation } from "./components/DeleteCommentConfirmation";
@@ -55,6 +59,7 @@ import {
 import MemberSelector from "./components/MemberSelector";
 import { NewChecklistForm } from "./components/NewChecklistForm";
 import NewCommentForm from "./components/NewCommentForm";
+import { useCommentPin, useLatestCommentPin } from "./hooks/use-comment-pin";
 
 interface FormValues {
   cardId: string;
@@ -69,6 +74,8 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
   const cardId = Array.isArray(router.query.cardId)
     ? router.query.cardId[0]
     : router.query.cardId;
+  const commentPin = useCommentPin(cardId ?? "");
+  const latestCommentPin = useLatestCommentPin(cardId ?? "");
 
   const { data: card } = useGetCard(cardId ?? "", {
     query: {
@@ -85,6 +92,7 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
   const workspaceMembers = useBoardAssignableMembers(board);
   const selectedLabels = card?.labels;
   const selectedMembers = card?.members;
+  const pinnedComment = card?.pinnedComment;
 
   const formattedLabels =
     labels?.map((label) => {
@@ -113,7 +121,7 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
   );
 
   return (
-    <div className="h-full w-[360px] border-l border-light-300 bg-light-50 p-8 text-light-900 dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
+    <div className="h-full w-full overflow-y-auto border-l border-light-300 bg-light-50 p-8 text-light-900 md:w-[360px] dark:border-dark-300 dark:bg-dark-50 dark:text-dark-900">
       <div className="mb-4 flex w-full flex-row pt-[18px]">
         <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`List`}</p>
         <ListSelector
@@ -152,6 +160,60 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
           disabled={!canEdit}
         />
       </div>
+      {!isTemplate && cardId && pinnedComment && (
+        <section
+          aria-label={t`Pinned comment`}
+          className="mt-6 border-t border-light-300 pt-4 dark:border-dark-300"
+        >
+          <div className="mb-2 flex min-h-8 items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-sm font-medium text-light-1000 dark:text-dark-1000">
+              <PiPushPin className="size-4" aria-hidden />
+              {t`Pinned comment`}
+            </h2>
+            {canEdit && (
+              <button
+                type="button"
+                aria-label={t`Unpin comment`}
+                title={t`Unpin comment`}
+                disabled={commentPin.isPending || latestCommentPin.isPending}
+                onClick={() => {
+                  if (card.pinLatest) {
+                    latestCommentPin.mutate({
+                      cardPublicId: cardId,
+                      data: { enabled: false },
+                    });
+                  } else {
+                    commentPin.mutate({
+                      cardPublicId: cardId,
+                      commentPublicId: pinnedComment.publicId,
+                      data: { pinned: false },
+                    });
+                  }
+                }}
+                className="flex size-8 items-center justify-center rounded-md hover:bg-light-200 disabled:opacity-50 dark:hover:bg-dark-300"
+              >
+                <PiPushPinSlash className="size-4" aria-hidden />
+              </button>
+            )}
+          </div>
+          <Comment
+            key={pinnedComment.publicId}
+            publicId={pinnedComment.publicId}
+            cardPublicId={cardId}
+            userId={pinnedComment.author?.id ?? null}
+            name={pinnedComment.author?.name ?? t`Member`}
+            email=""
+            image={pinnedComment.author?.image ?? null}
+            isLoading={false}
+            createdAt={pinnedComment.createdAt}
+            comment={pinnedComment.comment}
+            attachments={pinnedComment.attachments}
+            isEdited={!!pinnedComment.updatedAt}
+            isAuthor={false}
+            isViewOnly={true}
+          />
+        </section>
+      )}
     </div>
   );
 }
@@ -187,6 +249,8 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
   useEffect(() => {
     setRecentCommentPublicIds([]);
   }, [cardId]);
+
+  const latestCommentPin = useLatestCommentPin(cardId ?? "");
 
   const {
     data: card,
@@ -388,6 +452,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                   )}
               </div>
               <div className="flex items-center gap-2">
+                {canEditCard && !isTemplate && <CardCoverPicker card={card} />}
                 <Dropdown
                   cardPublicId={cardId}
                   isTemplate={isTemplate}
@@ -436,6 +501,15 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
         <div className="scrollbar-thumb-rounded-[4px] scrollbar-track-rounded-[4px] scrollbar w-full flex-1 scrollbar-thumb-light-400 scrollbar-track-light-200 overflow-y-auto hover:scrollbar-thumb-light-400 dark:scrollbar-thumb-dark-300 dark:scrollbar-track-dark-100 dark:hover:scrollbar-thumb-dark-300">
           <div className="p-auto mx-auto flex h-full w-full max-w-[800px] flex-col">
             <div className="p-6 md:p-8">
+              {card?.cover && (
+                <AttachmentImage
+                  key={card.cover.publicId}
+                  attachment={card.cover}
+                  cardPublicId={cardId}
+                  className="mb-6 aspect-video max-h-64 rounded-lg bg-light-200 dark:bg-dark-300"
+                  imageClassName="size-full object-cover"
+                />
+              )}
               <div className="mb-8 md:mt-4">
                 {!card && isLoading && (
                   <>
@@ -533,14 +607,43 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     </>
                   )}
                   <div className="border-t border-light-300 pt-12 dark:border-dark-300">
-                    <header className="flex items-center justify-between pb-4">
+                    <header className="flex items-center justify-between gap-2 pb-4">
                       <h2 className="text-md font-medium text-light-1000 dark:text-dark-1000">
                         {t`Activity`}
                       </h2>
-                      <ActivitySortOrderToggle
-                        order={activitySortOrder}
-                        onChange={setActivitySortOrder}
-                      />
+                      <div className="flex items-center gap-2">
+                        {canEdit && !isTemplate && (
+                          <button
+                            type="button"
+                            aria-pressed={!!card.pinLatest}
+                            disabled={latestCommentPin.isPending}
+                            onClick={() =>
+                              latestCommentPin.mutate({
+                                cardPublicId: cardId,
+                                data: { enabled: !card.pinLatest },
+                              })
+                            }
+                            className="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium text-light-900 hover:bg-light-200 disabled:opacity-50 aria-pressed:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200 dark:aria-pressed:bg-dark-300 dark:aria-pressed:text-dark-1000"
+                          >
+                            {card.pinLatest ? (
+                              <PiPushPinFill
+                                className="size-4 shrink-0"
+                                aria-hidden
+                              />
+                            ) : (
+                              <PiPushPin
+                                className="size-4 shrink-0"
+                                aria-hidden
+                              />
+                            )}
+                            {t`Pin latest comment`}
+                          </button>
+                        )}
+                        <ActivitySortOrderToggle
+                          order={activitySortOrder}
+                          onChange={setActivitySortOrder}
+                        />
+                      </div>
                     </header>
                     {!isTemplate && activitySortOrder === "newest" && (
                       <div className="mb-2">
@@ -554,6 +657,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     <div>
                       <ActivityList
                         cardPublicId={cardId}
+                        canPinComments={!isTemplate && !!canEdit}
                         isLoading={!card}
                         order={activitySortOrder}
                         recentCommentPublicIds={recentCommentPublicIds}

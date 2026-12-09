@@ -48,6 +48,10 @@ export class AttachmentResponseDto extends createZodDto(
   AttachmentResponseSchema,
 ) {}
 
+export class SetCardCoverDto extends createZodDto(
+  z.object({ attachmentPublicId: z.string().length(12).nullable() }),
+) {}
+
 export const DeleteAttachmentResponseSchema = z.object({
   success: z.boolean(),
 });
