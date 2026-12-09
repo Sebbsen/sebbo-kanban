@@ -302,7 +302,16 @@ export const ActivitiesQuerySchema = z.object({
     .describe("Return the oldest or newest activities first."),
 });
 
-export class ActivitiesQueryDto extends createZodDto(ActivitiesQuerySchema) {}
+export class ActivitiesQueryDto extends createZodDto(
+  ActivitiesQuerySchema.extend({
+    format: z
+      .enum(["merged", "individual"])
+      .optional()
+      .describe(
+        "Return individual events or merge repeated changes (default).",
+      ),
+  }),
+) {}
 
 const activityUserSchema = z
   .object({

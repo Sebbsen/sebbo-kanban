@@ -1107,6 +1107,7 @@ export class CardService {
     limit: number;
     cursor?: string;
     order: "oldest" | "newest";
+    format?: "merged" | "individual";
     userId?: string;
   }) {
     const { card, showEmails } = await this.getViewableCard(input);
@@ -1149,15 +1150,13 @@ export class CardService {
       }),
     );
 
-    const chronologicalActivities =
-      input.order === "newest"
-        ? [...activitiesWithAvatarUrls].reverse()
-        : activitiesWithAvatarUrls;
-    const mergedActivities = mergeActivities(chronologicalActivities);
-    const orderedActivities =
-      input.order === "newest"
-        ? [...mergedActivities].reverse()
-        : mergedActivities;
+    let orderedActivities = activitiesWithAvatarUrls;
+    if (input.format !== "individual") {
+      orderedActivities =
+        input.order === "newest"
+          ? mergeActivities(activitiesWithAvatarUrls.reverse()).reverse()
+          : mergeActivities(activitiesWithAvatarUrls);
+    }
 
     return toJson({
       results: showEmails

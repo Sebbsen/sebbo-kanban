@@ -193,6 +193,22 @@
     ],
     "translation": "{0} niet gevonden"
   },
+  "esuwOC": {
+    "message": "{activityCount} activities",
+    "placeholders": {
+      "activityCount": [
+        "activityCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        420
+      ]
+    ],
+    "translation": "{activityCount} activiteiten"
+  },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
     "placeholders": {
@@ -852,7 +868,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        103
+        104
       ]
     ],
     "translation": "heeft {0} labels toegevoegd: <0>{labelList}</0>"
@@ -876,7 +892,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "heeft een checklist toegevoegd"
@@ -888,7 +904,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "heeft een checklist-item toegevoegd"
@@ -900,7 +916,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "heeft een label aan de kaart toegevoegd"
@@ -912,7 +928,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "heeft een lid aan de kaart toegevoegd"
@@ -924,7 +940,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": "heeft een bijlage toegevoegd"
@@ -940,7 +956,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        288
+        289
       ]
     ],
     "translation": "heeft een bijlage toegevoegd <0>{0}</0>"
@@ -956,7 +972,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        218
+        219
       ]
     ],
     "translation": "heeft checklist <0>{0}</0> toegevoegd"
@@ -972,7 +988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        242
+        243
       ]
     ],
     "translation": "heeft checklist-item <0>{0}</0> toegevoegd"
@@ -988,7 +1004,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        202
+        203
       ]
     ],
     "translation": "heeft label <0>{0}</0> toegevoegd"
@@ -1532,7 +1548,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "heeft de kaart gearchiveerd"
@@ -1700,7 +1716,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        182
+        183
       ]
     ],
     "translation": "heeft <0>{0}</0> aan de kaart toegewezen"
@@ -3145,11 +3161,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        313
+        314
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        327
+        328
       ]
     ],
     "translation": "heeft de vervaldatum gewijzigd naar <0>{formattedDate}</0>"
@@ -3508,7 +3524,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "heeft een checklistitem voltooid"
@@ -3524,7 +3540,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "heeft checklistitem <0>{0}</0> voltooid"
@@ -4231,7 +4247,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "heeft de kaart gemaakt"
@@ -4690,7 +4706,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "heeft een checklist verwijderd"
@@ -4702,7 +4718,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": "heeft een checklistitem verwijderd"
@@ -4718,7 +4734,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        234
+        235
       ]
     ],
     "translation": "heeft checklist <0>{0}</0> verwijderd"
@@ -4734,7 +4750,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        277
+        278
       ]
     ],
     "translation": "heeft checklistitem <0>{0}</0> verwijderd"
@@ -4770,7 +4786,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "heeft automatisch vastzetten van reacties uitgeschakeld"
@@ -5401,7 +5417,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "heeft automatisch vastzetten van reacties ingeschakeld"
@@ -7928,7 +7944,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        683
+        719
       ]
     ],
     "translation": "Meer activiteiten laden"
@@ -7952,7 +7968,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        683
+        719
       ]
     ],
     "translation": "Laden..."
@@ -8066,7 +8082,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ]
     ],
     "translation": "heeft een checklistitem als onvolledig gemarkeerd"
@@ -8082,7 +8098,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "heeft checklistitem <0>{0}</0> als onvolledig gemarkeerd"
@@ -8170,11 +8186,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        56
+        57
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        89
+        90
       ],
       [
         "src/views/card/index.tsx",
@@ -8427,7 +8443,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "heeft de kaart verplaatst van <0>{0}</0> naar <1>{1}</1>"
@@ -8439,7 +8455,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "heeft de kaart naar een andere lijst verplaatst"
@@ -9652,7 +9668,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "heeft een reactie vastgezet"
@@ -9916,7 +9932,7 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        508
+        543
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -10526,7 +10542,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        117
+        118
       ]
     ],
     "translation": "heeft {0} labels verwijderd: <0>{labelList}</0>"
@@ -10538,7 +10554,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "heeft een label van de kaart verwijderd"
@@ -10550,7 +10566,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "heeft een lid van de kaart verwijderd"
@@ -10562,7 +10578,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        146
+        147
       ]
     ],
     "translation": "heeft een bijlage verwijderd"
@@ -10578,7 +10594,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        298
+        299
       ]
     ],
     "translation": "heeft een bijlage verwijderd <0>{0}</0>"
@@ -10606,7 +10622,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        210
+        211
       ]
     ],
     "translation": "heeft label <0>{0}</0> verwijderd"
@@ -10618,7 +10634,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        149
+        150
       ]
     ],
     "translation": "heeft de kaartomslag verwijderd"
@@ -10630,11 +10646,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        152
+        153
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        334
+        335
       ]
     ],
     "translation": "heeft de vervaldatum verwijderd"
@@ -10646,7 +10662,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "heeft een checklist hernoemd"
@@ -10662,7 +10678,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        226
+        227
       ]
     ],
     "translation": "heeft checklist <0>{0}</0> hernoemd"
@@ -10678,7 +10694,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "heeft checklistitem hernoemd naar <0>{0}</0>"
@@ -11248,7 +11264,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        179
+        180
       ]
     ],
     "translation": "heeft de kaart aan zichzelf toegewezen"
@@ -11412,7 +11428,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        150
+        151
       ]
     ],
     "translation": "heeft de vervaldatum ingesteld"
@@ -13407,7 +13423,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        507
+        542
       ]
     ],
     "translation": "Activiteiten kunnen niet worden geladen"
@@ -13784,7 +13800,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        154
+        155
       ]
     ],
     "translation": "heeft de kaart gedearchiveerd"
@@ -13800,7 +13816,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "heeft <0>{0}</0> van de kaart verwijderd"
@@ -13812,7 +13828,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        190
+        191
       ]
     ],
     "translation": "heeft zichzelf van de kaart verwijderd"
@@ -14038,7 +14054,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "heeft een reactie losgemaakt"
@@ -14107,7 +14123,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "heeft een checklistitem bijgewerkt"
@@ -14119,7 +14135,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        148
+        149
       ]
     ],
     "translation": "heeft de kaartomslag bijgewerkt"
@@ -14131,7 +14147,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "heeft de beschrijving bijgewerkt"
@@ -14143,7 +14159,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        151
+        152
       ]
     ],
     "translation": "heeft de deadline bijgewerkt"
@@ -14155,7 +14171,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "heeft de titel bijgewerkt"
@@ -14171,7 +14187,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        162
+        163
       ]
     ],
     "translation": "heeft de titel bijgewerkt naar <0>{0}</0>"

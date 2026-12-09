@@ -322,6 +322,58 @@ describe("CardService.getActivities", () => {
     expect(result).toMatchObject({ nextCursor: "activity_123" });
   });
 
+  it("returns repeated changes in order when individual events are requested", async () => {
+    vi.spyOn(cardRepo, "getWorkspaceAndCardIdByCardPublicId").mockResolvedValue(
+      cardMeta("public") as never,
+    );
+    const activities: cardActivityRepo.PaginatedActivitiesResult["activities"] =
+      [3, 2, 1].map((index) => ({
+        publicId: `activity_${index}`,
+        type: "card.updated.description",
+        createdAt: new Date(Date.UTC(2026, 0, 1, 0, 0, index)),
+        fromIndex: null,
+        toIndex: null,
+        fromTitle: null,
+        toTitle: null,
+        fromDescription: null,
+        toDescription: `Description ${index}`,
+        fromDueDate: null,
+        toDueDate: null,
+        fromList: null,
+        toList: null,
+        label: null,
+        member: null,
+        user: { id: "user_1", name: "Ann", email: "ann@x.com", image: null },
+        comment: null,
+        attachment: null,
+      }));
+    vi.spyOn(cardActivityRepo, "getPaginatedActivities").mockResolvedValue({
+      activities,
+      nextCursor: "activity_123",
+    });
+    const input = {
+      cardPublicId: "card_1234567",
+      limit: 5,
+      order: "newest",
+    } as const;
+
+    const individual = await service.getActivities({
+      ...input,
+      format: "individual",
+    });
+    const merged = await service.getActivities(input);
+
+    expect(individual.results.map((activity) => activity.publicId)).toEqual([
+      "activity_3",
+      "activity_2",
+      "activity_1",
+    ]);
+    expect(individual.nextCursor).toBe("activity_123");
+    expect(merged.results.map((activity) => activity.publicId)).toEqual([
+      "activity_1",
+    ]);
+  });
+
   it("hides emails from anonymous callers on public boards", async () => {
     vi.spyOn(cardRepo, "getWorkspaceAndCardIdByCardPublicId").mockResolvedValue(
       cardMeta("public") as never,

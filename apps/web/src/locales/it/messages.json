@@ -193,6 +193,22 @@
     ],
     "translation": "{0} non trovato"
   },
+  "esuwOC": {
+    "message": "{activityCount} activities",
+    "placeholders": {
+      "activityCount": [
+        "activityCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        420
+      ]
+    ],
+    "translation": "{activityCount} attività"
+  },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
     "placeholders": {
@@ -852,7 +868,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        103
+        104
       ]
     ],
     "translation": "ha aggiunto {0} etichette: <0>{labelList}</0>"
@@ -876,7 +892,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "ha aggiunto una checklist"
@@ -888,7 +904,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "ha aggiunto un elemento della checklist"
@@ -900,7 +916,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "ha aggiunto un'etichetta alla card"
@@ -912,7 +928,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "ha aggiunto un membro alla card"
@@ -924,7 +940,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": "ha aggiunto un allegato"
@@ -940,7 +956,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        288
+        289
       ]
     ],
     "translation": "ha aggiunto un allegato <0>{0}</0>"
@@ -956,7 +972,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        218
+        219
       ]
     ],
     "translation": "ha aggiunto la checklist <0>{0}</0>"
@@ -972,7 +988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        242
+        243
       ]
     ],
     "translation": "ha aggiunto l'elemento della checklist <0>{0}</0>"
@@ -988,7 +1004,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        202
+        203
       ]
     ],
     "translation": "ha aggiunto l'etichetta <0>{0}</0>"
@@ -1532,7 +1548,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "ha archiviato la scheda"
@@ -1700,7 +1716,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        182
+        183
       ]
     ],
     "translation": "ha assegnato <0>{0}</0> alla card"
@@ -3145,11 +3161,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        313
+        314
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        327
+        328
       ]
     ],
     "translation": "ha modificato la data di scadenza in <0>{formattedDate}</0>"
@@ -3508,7 +3524,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "ha completato un elemento della checklist"
@@ -3524,7 +3540,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "ha completato l'elemento della checklist <0>{0}</0>"
@@ -4231,7 +4247,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "ha creato la card"
@@ -4690,7 +4706,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "ha eliminato una checklist"
@@ -4702,7 +4718,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": "ha eliminato un elemento della checklist"
@@ -4718,7 +4734,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        234
+        235
       ]
     ],
     "translation": "ha eliminato la checklist <0>{0}</0>"
@@ -4734,7 +4750,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        277
+        278
       ]
     ],
     "translation": "ha eliminato l'elemento della checklist <0>{0}</0>"
@@ -4770,7 +4786,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "ha disattivato il fissaggio automatico dei commenti"
@@ -5401,7 +5417,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "ha attivato il fissaggio automatico dei commenti"
@@ -7928,7 +7944,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        683
+        719
       ]
     ],
     "translation": "Carica altre attività"
@@ -7952,7 +7968,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        683
+        719
       ]
     ],
     "translation": "Caricamento..."
@@ -8066,7 +8082,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ]
     ],
     "translation": "ha contrassegnato un elemento della checklist come incompleto"
@@ -8082,7 +8098,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "ha contrassegnato l'elemento della checklist <0>{0}</0> come incompleto"
@@ -8170,11 +8186,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        56
+        57
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        89
+        90
       ],
       [
         "src/views/card/index.tsx",
@@ -8427,7 +8443,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "ha spostato la card da <0>{0}</0> a <1>{1}</1>"
@@ -8439,7 +8455,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "ha spostato la card in un'altra lista"
@@ -9652,7 +9668,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "ha fissato un commento"
@@ -9916,7 +9932,7 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        508
+        543
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -10526,7 +10542,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        117
+        118
       ]
     ],
     "translation": "ha rimosso {0} etichette: <0>{labelList}</0>"
@@ -10538,7 +10554,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "ha rimosso un'etichetta dalla card"
@@ -10550,7 +10566,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "ha rimosso un membro dalla card"
@@ -10562,7 +10578,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        146
+        147
       ]
     ],
     "translation": "ha rimosso un allegato"
@@ -10578,7 +10594,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        298
+        299
       ]
     ],
     "translation": "ha rimosso un allegato <0>{0}</0>"
@@ -10606,7 +10622,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        210
+        211
       ]
     ],
     "translation": "ha rimosso l'etichetta <0>{0}</0>"
@@ -10618,7 +10634,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        149
+        150
       ]
     ],
     "translation": "ha rimosso la copertina della scheda"
@@ -10630,11 +10646,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        152
+        153
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        334
+        335
       ]
     ],
     "translation": "ha rimosso la data di scadenza"
@@ -10646,7 +10662,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "ha rinominato una checklist"
@@ -10662,7 +10678,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        226
+        227
       ]
     ],
     "translation": "ha rinominato la checklist <0>{0}</0>"
@@ -10678,7 +10694,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "ha rinominato l'elemento della checklist in <0>{0}</0>"
@@ -11248,7 +11264,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        179
+        180
       ]
     ],
     "translation": "ha auto-assegnato la card"
@@ -11412,7 +11428,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        150
+        151
       ]
     ],
     "translation": "ha impostato la scadenza"
@@ -13407,7 +13423,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        507
+        542
       ]
     ],
     "translation": "Impossibile caricare le attività"
@@ -13784,7 +13800,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        154
+        155
       ]
     ],
     "translation": "ha ripristinato la scheda"
@@ -13800,7 +13816,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "ha rimosso l'assegnazione di <0>{0}</0> dalla card"
@@ -13812,7 +13828,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        190
+        191
       ]
     ],
     "translation": "ha rimosso la propria assegnazione dalla card"
@@ -14038,7 +14054,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "ha rimosso un commento fissato"
@@ -14107,7 +14123,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "ha aggiornato un elemento della checklist"
@@ -14119,7 +14135,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        148
+        149
       ]
     ],
     "translation": "ha aggiornato la copertina della scheda"
@@ -14131,7 +14147,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "ha aggiornato la descrizione"
@@ -14143,7 +14159,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        151
+        152
       ]
     ],
     "translation": "ha aggiornato la data di scadenza"
@@ -14155,7 +14171,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "ha aggiornato il titolo"
@@ -14171,7 +14187,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        162
+        163
       ]
     ],
     "translation": "ha aggiornato il titolo in <0>{0}</0>"

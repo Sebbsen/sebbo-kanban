@@ -7,6 +7,7 @@ import {
   HiOutlineArrowLeft,
   HiOutlineArrowRight,
   HiOutlineCheckCircle,
+  HiOutlineChevronRight,
   HiOutlineClock,
   HiOutlineInboxStack,
   HiOutlinePaperClip,
@@ -383,7 +384,7 @@ const getActivityIcon = (
   return ACTIVITY_ICON_MAP[type] ?? null;
 };
 
-const ACTIVITIES_PAGE_SIZE = 20;
+const ACTIVITY_PAGE_PARAMS = { limit: 20, format: "individual" } as const;
 
 const ActivityItems = ({
   activities,
@@ -401,7 +402,61 @@ const ActivityItems = ({
   const { dateLocale } = useLocalisation();
   const { data: sessionData } = authClient.useSession();
 
-  return activities.map((activity, index) => {
+  const items: React.ReactNode[] = [];
+  let activityRun: React.ReactElement[] = [];
+
+  const appendActivityRun = () => {
+    const activityCount = activityRun.length;
+    if (activityCount >= 2) {
+      items.push(
+        <details key={activityRun[0]?.key} className="group/activity-run">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded text-sm font-medium text-light-900 hover:text-light-1000 dark:text-dark-800 dark:hover:text-dark-1000 [&::-webkit-details-marker]:hidden">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-light-200 dark:bg-dark-400">
+              <HiOutlineChevronRight
+                aria-hidden
+                className="size-3.5 group-open/activity-run:rotate-90"
+              />
+            </span>
+            {t`${activityCount} activities`}
+          </summary>
+          <div className="mt-3 ml-3 space-y-4 border-l border-light-600 pl-3 dark:border-dark-600">
+            {activityRun}
+          </div>
+        </details>,
+      );
+    } else {
+      items.push(...activityRun);
+    }
+    activityRun = [];
+  };
+
+  for (const activity of activities) {
+    if (activity.type === "card.updated.comment.added") {
+      if (!activity.comment?.publicId) continue;
+
+      appendActivityRun();
+      items.push(
+        <Comment
+          key={activity.publicId}
+          publicId={activity.comment.publicId}
+          cardPublicId={cardPublicId}
+          userId={activity.user?.id ?? null}
+          name={activity.user?.name ?? ""}
+          email={activity.user?.email ?? ""}
+          image={activity.user?.image ?? null}
+          isLoading={isLoading}
+          createdAt={activity.createdAt}
+          comment={activity.comment.comment}
+          attachments={activity.comment.attachments}
+          isEdited={!!activity.comment.updatedAt}
+          isAuthor={activity.comment.createdBy === sessionData?.user.id}
+          canPin={canPinComments}
+          isViewOnly={!!isViewOnly}
+        />,
+      );
+      continue;
+    }
+
     const activityText = getActivityText({
       type: activity.type,
       toTitle: activity.toTitle,
@@ -421,33 +476,12 @@ const ActivityItems = ({
         null,
     });
 
-    if (activity.type === "card.updated.comment.added")
-      return (
-        <Comment
-          key={activity.publicId}
-          publicId={activity.comment?.publicId}
-          cardPublicId={cardPublicId}
-          userId={activity.user?.id ?? null}
-          name={activity.user?.name ?? ""}
-          email={activity.user?.email ?? ""}
-          image={activity.user?.image ?? null}
-          isLoading={isLoading}
-          createdAt={activity.createdAt}
-          comment={activity.comment?.comment}
-          attachments={activity.comment?.attachments}
-          isEdited={!!activity.comment?.updatedAt}
-          isAuthor={activity.comment?.createdBy === sessionData?.user.id}
-          canPin={canPinComments}
-          isViewOnly={!!isViewOnly}
-        />
-      );
+    if (!activityText) continue;
 
-    if (!activityText) return null;
-
-    return (
+    activityRun.push(
       <div
         key={activity.publicId}
-        className="relative flex items-center space-x-2"
+        className="group/activity relative flex items-center space-x-2"
       >
         <div className="relative">
           <Avatar
@@ -462,9 +496,7 @@ const ActivityItems = ({
             )}
             isLoading={isLoading}
           />
-          {index !== activities.length - 1 && (
-            <div className="absolute top-[30px] bottom-[-14px] left-1/2 w-0.5 -translate-x-1/2 bg-light-600 dark:bg-dark-600" />
-          )}
+          <div className="absolute top-[30px] bottom-[-14px] left-1/2 w-0.5 -translate-x-1/2 bg-light-600 group-last/activity:hidden dark:bg-dark-600" />
         </div>
         <p className="text-sm">
           <span className="font-medium dark:text-dark-1000">{`${getUserDisplayName(activity.user)} `}</span>
@@ -479,9 +511,12 @@ const ActivityItems = ({
             })}
           </span>
         </p>
-      </div>
+      </div>,
     );
-  });
+  }
+
+  appendActivityRun();
+  return items;
 };
 
 const ActivityList = ({
@@ -526,7 +561,7 @@ const ActivityList = ({
     dataUpdatedAt,
   } = useGetCardActivities(
     cardPublicId,
-    { limit: ACTIVITIES_PAGE_SIZE, order },
+    { ...ACTIVITY_PAGE_PARAMS, order },
     {
       query: {
         enabled: !!cardPublicId && cardPublicId.length >= 12,
@@ -536,7 +571,7 @@ const ActivityList = ({
   );
   const { data: recentPageData } = useGetCardActivities(
     cardPublicId,
-    { limit: 100, order: "newest" },
+    { ...ACTIVITY_PAGE_PARAMS, limit: 100, order: "newest" },
     {
       query: {
         enabled:
@@ -572,7 +607,7 @@ const ActivityList = ({
           while (currentCursor) {
             const nextPage = await cardCache.getActivities.fetch({
               cardPublicId,
-              limit: ACTIVITIES_PAGE_SIZE,
+              ...ACTIVITY_PAGE_PARAMS,
               cursor: currentCursor,
               order,
             });
@@ -623,7 +658,7 @@ const ActivityList = ({
     try {
       const nextPage = await cardCache.getActivities.fetch({
         cardPublicId,
-        limit: ACTIVITIES_PAGE_SIZE,
+        ...ACTIVITY_PAGE_PARAMS,
         cursor: nextCursor,
         order,
       });
@@ -657,6 +692,7 @@ const ActivityList = ({
       ? (recentPageData?.results ?? [])
           .filter(
             (activity) =>
+              activity.type === "card.updated.comment.added" &&
               activity.comment?.publicId &&
               recentCommentIds.has(activity.comment.publicId) &&
               !loadedActivityIds.has(activity.publicId),

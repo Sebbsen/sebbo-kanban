@@ -2426,6 +2426,19 @@
                 "newest"
               ]
             }
+          },
+          {
+            "name": "format",
+            "required": false,
+            "in": "query",
+            "description": "Return individual events or merge repeated changes (default).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "merged",
+                "individual"
+              ]
+            }
           }
         ],
         "responses": {

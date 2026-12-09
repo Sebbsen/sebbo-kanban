@@ -204,6 +204,22 @@
     ],
     "translation": "{0} bulunamadı"
   },
+  "esuwOC": {
+    "message": "{activityCount} activities",
+    "placeholders": {
+      "activityCount": [
+        "activityCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ActivityList.tsx",
+        420
+      ]
+    ],
+    "translation": "{activityCount} etkinlik"
+  },
   "UPYBKg": {
     "message": "{board} couldn't be found in Trello.",
     "placeholders": {
@@ -979,7 +995,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        103
+        104
       ]
     ],
     "translation": "{0} etiket ekledi: <0>{labelList}</0>"
@@ -1003,7 +1019,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "bir kontrol listesi ekledi"
@@ -1015,7 +1031,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "bir kontrol listesi öğesi ekledi"
@@ -1027,7 +1043,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "karta bir etiket ekledi"
@@ -1039,7 +1055,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "karta bir üye ekledi"
@@ -1051,7 +1067,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": "bir ek ekledi"
@@ -1067,7 +1083,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        288
+        289
       ]
     ],
     "translation": "<0>{0}</0> ekini ekledi"
@@ -1083,7 +1099,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        218
+        219
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini ekledi"
@@ -1099,7 +1115,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        242
+        243
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini ekledi"
@@ -1115,7 +1131,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        202
+        203
       ]
     ],
     "translation": "<0>{0}</0> etiketini ekledi"
@@ -1646,7 +1662,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "kartı arşivledi"
@@ -1814,7 +1830,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        182
+        183
       ]
     ],
     "translation": "<0>{0}</0> adlı üyeyi karta atadı"
@@ -3272,11 +3288,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        313
+        314
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        327
+        328
       ]
     ],
     "translation": "son tarihi <0>{formattedDate}</0> olarak değiştirdi"
@@ -3622,7 +3638,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "bir kontrol listesi öğesini tamamladı"
@@ -3638,7 +3654,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamladı"
@@ -4319,7 +4335,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "kartı oluşturdu"
@@ -4722,7 +4738,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "bir kontrol listesini sildi"
@@ -4734,7 +4750,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": "bir kontrol listesi öğesini sildi"
@@ -4750,7 +4766,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        234
+        235
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini sildi"
@@ -4766,7 +4782,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        277
+        278
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini sildi"
@@ -4802,7 +4818,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "otomatik yorum sabitlemeyi kapattı"
@@ -5446,7 +5462,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "otomatik yorum sabitlemeyi açtı"
@@ -8012,7 +8028,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        683
+        719
       ]
     ],
     "translation": "Daha fazla etkinlik yükle"
@@ -8036,7 +8052,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        683
+        719
       ]
     ],
     "translation": "Yükleniyor..."
@@ -8150,7 +8166,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ]
     ],
     "translation": "bir kontrol listesi öğesini tamamlanmadı olarak işaretledi"
@@ -8166,7 +8182,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesi öğesini tamamlanmadı olarak işaretledi"
@@ -8254,11 +8270,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        56
+        57
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        89
+        90
       ],
       [
         "src/views/card/index.tsx",
@@ -8511,7 +8527,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "kartı <0>{0}</0> listesinden <1>{1}</1> listesine taşıdı"
@@ -8523,7 +8539,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "kartı başka bir listeye taşıdı"
@@ -9792,7 +9808,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "bir yorumu sabitledi"
@@ -10056,7 +10072,7 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        508
+        543
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -10731,7 +10747,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        117
+        118
       ]
     ],
     "translation": "{0} etiketi kaldırdı: <0>{labelList}</0>"
@@ -10743,7 +10759,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "karttan bir etiketi kaldırdı"
@@ -10755,7 +10771,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "karttan bir üyeyi kaldırdı"
@@ -10767,7 +10783,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        146
+        147
       ]
     ],
     "translation": "bir ek kaldırdı"
@@ -10783,7 +10799,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        298
+        299
       ]
     ],
     "translation": "<0>{0}</0> ekini kaldırdı"
@@ -10811,7 +10827,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        210
+        211
       ]
     ],
     "translation": "<0>{0}</0> etiketini kaldırdı"
@@ -10823,7 +10839,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        149
+        150
       ]
     ],
     "translation": "kart kapağını kaldırdı"
@@ -10835,11 +10851,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        152
+        153
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        334
+        335
       ]
     ],
     "translation": "son tarihi kaldırdı"
@@ -10851,7 +10867,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "bir kontrol listesini yeniden adlandırdı"
@@ -10867,7 +10883,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        226
+        227
       ]
     ],
     "translation": "<0>{0}</0> kontrol listesini yeniden adlandırdı"
@@ -10883,7 +10899,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "kontrol listesi öğesini <0>{0}</0> olarak yeniden adlandırdı"
@@ -11427,7 +11443,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        179
+        180
       ]
     ],
     "translation": "kartı kendine atadı"
@@ -11591,7 +11607,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        150
+        151
       ]
     ],
     "translation": "son tarihi belirledi"
@@ -13595,7 +13611,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        507
+        542
       ]
     ],
     "translation": "Etkinlikler yüklenemedi"
@@ -13972,7 +13988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        154
+        155
       ]
     ],
     "translation": "kartı arşivden çıkardı"
@@ -13988,7 +14004,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "<0>{0}</0> adlı üyenin karttaki atamasını kaldırdı"
@@ -14000,7 +14016,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        190
+        191
       ]
     ],
     "translation": "kendi atamasını karttan kaldırdı"
@@ -14161,7 +14177,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "bir yorumun sabitlemesini kaldırdı"
@@ -14213,7 +14229,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "bir kontrol listesi öğesini güncelledi"
@@ -14225,7 +14241,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        148
+        149
       ]
     ],
     "translation": "kart kapağını güncelledi"
@@ -14237,7 +14253,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "açıklamayı güncelledi"
@@ -14249,7 +14265,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        151
+        152
       ]
     ],
     "translation": "son tarihi güncelledi"
@@ -14261,7 +14277,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "başlığı güncelledi"
@@ -14277,7 +14293,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        162
+        163
       ]
     ],
     "translation": "başlığı <0>{0}</0> olarak güncelledi"

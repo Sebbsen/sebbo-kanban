@@ -2244,6 +2244,8 @@ export type GetCardActivitiesParams = {
   cursor?: string;
   /** Return the oldest or newest activities first. */
   order?: GetCardActivitiesOrder;
+  /** Return individual events or merge repeated changes (default). */
+  format?: GetCardActivitiesFormat;
 };
 
 export type GetCardActivitiesOrder = typeof GetCardActivitiesOrder[keyof typeof GetCardActivitiesOrder];
@@ -2252,6 +2254,14 @@ export type GetCardActivitiesOrder = typeof GetCardActivitiesOrder[keyof typeof 
 export const GetCardActivitiesOrder = {
   oldest: 'oldest',
   newest: 'newest',
+} as const;
+
+export type GetCardActivitiesFormat = typeof GetCardActivitiesFormat[keyof typeof GetCardActivitiesFormat];
+
+
+export const GetCardActivitiesFormat = {
+  merged: 'merged',
+  individual: 'individual',
 } as const;
 
 export type GetIntegrationAuthorizationUrlParams = {
