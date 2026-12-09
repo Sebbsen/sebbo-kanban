@@ -1,7 +1,12 @@
 import Image from "next/image";
 import { t } from "@lingui/core/macro";
-import { useState } from "react";
-import { HiArrowDownTray, HiOutlinePaperClip } from "react-icons/hi2";
+import { useId, useState } from "react";
+import {
+  HiArrowDownTray,
+  HiChevronDown,
+  HiChevronUp,
+  HiOutlinePaperClip,
+} from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
 import { apiBaseUrl } from "@kan/api-client";
@@ -12,6 +17,7 @@ import { AnimatedImage, useImageHover } from "~/components/attachment-image";
 import LoadingSpinner from "~/components/LoadingSpinner";
 import { usePopup } from "~/providers/popup";
 import { downloadCommentAttachments } from "./comment-attachments-download";
+import { CommentAudioPlayer } from "./comment-audio-player";
 
 export interface CommentAttachment {
   publicId: string;
@@ -19,6 +25,8 @@ export interface CommentAttachment {
   contentType: string;
   size: number;
 }
+
+const COLLAPSED_IMAGE_COUNT = 3;
 
 function CommentAttachmentImage({
   filename,
@@ -75,6 +83,8 @@ export function CommentAttachments({
   attachments: CommentAttachment[];
 }) {
   const [downloading, setDownloading] = useState(false);
+  const [imagesExpanded, setImagesExpanded] = useState(false);
+  const imageGridId = useId();
   const { showPopup } = usePopup();
   if (!attachments.length) return null;
 
@@ -92,6 +102,10 @@ export function CommentAttachments({
   const images = assets.filter(({ isImage }) => isImage);
   const otherFiles = assets.filter(({ isImage }) => !isImage);
   const showGrid = images.length > 1;
+  const canExpandImages = images.length > COLLAPSED_IMAGE_COUNT;
+  const visibleImages = imagesExpanded
+    ? images
+    : images.slice(0, COLLAPSED_IMAGE_COUNT);
 
   const downloadAll = async () => {
     setDownloading(true);
@@ -113,6 +127,51 @@ export function CommentAttachments({
     }
   };
 
+  const renderAttachment = ({
+    publicId,
+    filename,
+    contentType,
+    isImage,
+    url,
+  }: (typeof assets)[number]) => (
+    <li
+      key={publicId}
+      className="min-w-0 overflow-hidden rounded-lg border border-light-600 dark:border-dark-400"
+    >
+      {isImage && (
+        <CommentAttachmentImage
+          url={url}
+          filename={filename}
+          isGif={contentType === "image/gif"}
+          showGrid={showGrid}
+        />
+      )}
+      <div className="flex items-center gap-2 px-2 py-1.5">
+        {contentType.startsWith("audio/") ? (
+          <CommentAudioPlayer src={url} filename={filename} />
+        ) : (
+          <>
+            {!isImage && (
+              <HiOutlinePaperClip aria-hidden className="size-4 shrink-0" />
+            )}
+            <span className="min-w-0 flex-1 truncate text-sm" title={filename}>
+              {filename}
+            </span>
+          </>
+        )}
+        <a
+          href={`${url}?download=1`}
+          download={filename}
+          aria-label={t`Download ${filename}`}
+          title={t`Download ${filename}`}
+          className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-light-300 dark:hover:bg-dark-400"
+        >
+          <HiArrowDownTray aria-hidden className="size-4" />
+        </a>
+      </div>
+    </li>
+  );
+
   return (
     <div className="mt-3">
       {assets.length > 1 && (
@@ -132,61 +191,51 @@ export function CommentAttachments({
           </button>
         </div>
       )}
-      <ul
-        className={twMerge("grid grid-cols-1 gap-2", showGrid && "grid-cols-2")}
-      >
-        {[...images, ...otherFiles].map(
-          ({ publicId, filename, contentType, isImage, url }) => (
+      {images.length > 0 && (
+        <ul
+          id={imageGridId}
+          className={twMerge(
+            "grid grid-cols-1 gap-2",
+            showGrid && "grid-cols-2",
+          )}
+        >
+          {visibleImages.map(renderAttachment)}
+          {canExpandImages && (
             <li
-              key={publicId}
+              key="image-toggle"
               className={twMerge(
-                "min-w-0 overflow-hidden rounded-lg border border-light-600 dark:border-dark-400",
-                !isImage && "col-span-full",
+                "flex min-w-0 justify-center",
+                imagesExpanded && "col-span-full",
               )}
             >
-              {isImage && (
-                <CommentAttachmentImage
-                  url={url}
-                  filename={filename}
-                  isGif={contentType === "image/gif"}
-                  showGrid={showGrid}
-                />
-              )}
-              {contentType.startsWith("audio/") && (
-                <div className="px-2 pt-2">
-                  <audio
-                    src={url}
-                    controls
-                    preload="metadata"
-                    aria-label={filename}
-                    className="block w-full max-w-md"
-                  />
-                </div>
-              )}
-              <div className="flex items-center gap-2 px-2 py-1.5">
-                {!isImage && (
-                  <HiOutlinePaperClip aria-hidden className="size-4 shrink-0" />
+              <button
+                type="button"
+                aria-controls={imageGridId}
+                aria-expanded={imagesExpanded}
+                onClick={() => setImagesExpanded((expanded) => !expanded)}
+                className={twMerge(
+                  "flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-light-900 hover:bg-light-300 hover:text-light-1000 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-dark-900 dark:hover:bg-dark-400 dark:hover:text-dark-1000",
+                  imagesExpanded
+                    ? "px-3 py-1.5"
+                    : "w-full border border-light-600 p-2 dark:border-dark-400",
                 )}
-                <span
-                  className="min-w-0 flex-1 truncate text-sm"
-                  title={filename}
-                >
-                  {filename}
-                </span>
-                <a
-                  href={`${url}?download=1`}
-                  download={filename}
-                  aria-label={t`Download ${filename}`}
-                  title={t`Download ${filename}`}
-                  className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-light-300 dark:hover:bg-dark-400"
-                >
-                  <HiArrowDownTray aria-hidden className="size-4" />
-                </a>
-              </div>
+              >
+                {imagesExpanded ? (
+                  <HiChevronUp aria-hidden className="size-4 shrink-0" />
+                ) : (
+                  <HiChevronDown aria-hidden className="size-4 shrink-0" />
+                )}
+                {imagesExpanded ? t`Show less` : t`Show all`}
+              </button>
             </li>
-          ),
-        )}
-      </ul>
+          )}
+        </ul>
+      )}
+      {otherFiles.length > 0 && (
+        <ul className={twMerge("space-y-2", images.length > 0 && "mt-2")}>
+          {otherFiles.map(renderAttachment)}
+        </ul>
+      )}
     </div>
   );
 }

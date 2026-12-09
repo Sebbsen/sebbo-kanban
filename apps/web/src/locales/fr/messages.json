@@ -1757,6 +1757,18 @@
     ],
     "translation": "Pièce jointe téléchargée"
   },
+  "tLd2rD": {
+    "message": "Audio could not be played.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        104
+      ]
+    ],
+    "translation": "Impossible de lire l’audio."
+  },
   "1rWxEw": {
     "message": "Awaiting Customer",
     "placeholders": {},
@@ -5011,11 +5023,11 @@
     "origin": [
       [
         "src/views/card/components/comment-attachments.tsx",
-        179
+        165
       ],
       [
         "src/views/card/components/comment-attachments.tsx",
-        180
+        166
       ]
     ],
     "translation": "Télécharger {filename}"
@@ -5027,7 +5039,7 @@
     "origin": [
       [
         "src/views/card/components/comment-attachments.tsx",
-        131
+        190
       ]
     ],
     "translation": "Tout télécharger"
@@ -5043,7 +5055,7 @@
       ],
       [
         "src/views/card/components/comment-attachments.tsx",
-        107
+        121
       ]
     ],
     "translation": "Échec du téléchargement"
@@ -9397,6 +9409,22 @@
     ],
     "translation": "Les mots de passe ne correspondent pas"
   },
+  "lVaA3w": {
+    "message": "Pause {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        52
+      ]
+    ],
+    "translation": "Mettre {filename} en pause"
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
@@ -9697,6 +9725,22 @@
     ],
     "translation": "Plateforme"
   },
+  "vwHjLT": {
+    "message": "Play {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        52
+      ]
+    ],
+    "translation": "Lire {filename}"
+  },
   "58AiWX": {
     "message": "Please confirm your new password",
     "placeholders": {},
@@ -9896,7 +9940,7 @@
       ],
       [
         "src/views/card/components/comment-attachments.tsx",
-        108
+        122
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -11078,6 +11122,22 @@
     ],
     "translation": "Découvrir la suite →"
   },
+  "0rpXov": {
+    "message": "Seek in {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        126
+      ]
+    ],
+    "translation": "Position de lecture dans {filename}"
+  },
   "zYRVNp": {
     "message": "Select a list",
     "placeholders": {},
@@ -11480,6 +11540,30 @@
       ]
     ],
     "translation": "Raccourcis"
+  },
+  "lZw9AX": {
+    "message": "Show all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        228
+      ]
+    ],
+    "translation": "Tout afficher"
+  },
+  "6lGV3K": {
+    "message": "Show less",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        228
+      ]
+    ],
+    "translation": "Afficher moins"
   },
   "0XmVWH": {
     "message": "Show newest activity first",

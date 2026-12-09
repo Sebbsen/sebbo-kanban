@@ -1871,6 +1871,18 @@
     ],
     "translation": "Ek yüklendi"
   },
+  "tLd2rD": {
+    "message": "Audio could not be played.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        104
+      ]
+    ],
+    "translation": "Ses oynatılamadı."
+  },
   "1rWxEw": {
     "message": "Awaiting Customer",
     "placeholders": {},
@@ -5043,11 +5055,11 @@
     "origin": [
       [
         "src/views/card/components/comment-attachments.tsx",
-        179
+        165
       ],
       [
         "src/views/card/components/comment-attachments.tsx",
-        180
+        166
       ]
     ],
     "translation": "{filename} dosyasını indir"
@@ -5059,7 +5071,7 @@
     "origin": [
       [
         "src/views/card/components/comment-attachments.tsx",
-        131
+        190
       ]
     ],
     "translation": "Tümünü indir"
@@ -5075,7 +5087,7 @@
       ],
       [
         "src/views/card/components/comment-attachments.tsx",
-        107
+        121
       ]
     ],
     "translation": "İndirme başarısız oldu"
@@ -9537,6 +9549,22 @@
     ],
     "translation": "Parolalar eşleşmiyor"
   },
+  "lVaA3w": {
+    "message": "Pause {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        52
+      ]
+    ],
+    "translation": "{filename} dosyasını duraklat"
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
@@ -9837,6 +9865,22 @@
     ],
     "translation": "Platform"
   },
+  "vwHjLT": {
+    "message": "Play {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        52
+      ]
+    ],
+    "translation": "{filename} dosyasını oynat"
+  },
   "58AiWX": {
     "message": "Please confirm your new password",
     "placeholders": {},
@@ -10036,7 +10080,7 @@
       ],
       [
         "src/views/card/components/comment-attachments.tsx",
-        108
+        122
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -11270,6 +11314,22 @@
     ],
     "translation": "Sırada neler olduğunu gör →"
   },
+  "0rpXov": {
+    "message": "Seek in {filename}",
+    "placeholders": {
+      "filename": [
+        "filename"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-audio-player.tsx",
+        126
+      ]
+    ],
+    "translation": "{filename} oynatma konumu"
+  },
   "zYRVNp": {
     "message": "Select a list",
     "placeholders": {},
@@ -11659,6 +11719,30 @@
       ]
     ],
     "translation": "Kısayollar"
+  },
+  "lZw9AX": {
+    "message": "Show all",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        228
+      ]
+    ],
+    "translation": "Tümünü göster"
+  },
+  "6lGV3K": {
+    "message": "Show less",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/comment-attachments.tsx",
+        228
+      ]
+    ],
+    "translation": "Daha az göster"
   },
   "0XmVWH": {
     "message": "Show newest activity first",
