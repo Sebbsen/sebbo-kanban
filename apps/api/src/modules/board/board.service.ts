@@ -21,6 +21,7 @@ import {
   assertPermission,
   canSeeMemberEmails,
   filterBoardAssignable,
+  getBoardOnlyPublicId,
   isWorkspaceAdmin,
   withoutEmails,
 } from "@kan/server/utils/permissions";
@@ -89,10 +90,12 @@ export class BoardService {
 
     const isAdmin = await isWorkspaceAdmin(db, userId, workspace.id);
 
+    const boardOnlyPublicId = getBoardOnlyPublicId(userId);
     const result = boardRepo.getAllByWorkspaceId(db, workspace.id, userId, {
       type: input.type,
       archived: input.archived ?? false,
       isWorkspaceAdmin: isAdmin,
+      ...(boardOnlyPublicId ? { boardOnlyPublicId } : {}),
     });
 
     return result;

@@ -451,12 +451,18 @@ export const searchBoardsAndCards = async (
     // Undefined for workspace admins; otherwise the user's board memberships,
     // matching the scoping in boardRepo.getAllByWorkspaceId.
     memberBoardIds?: number[];
+    boardOnlyPublicId?: string;
   },
 ) => {
   const text = query.trim();
-  const boardAccess = args.memberBoardIds
-    ? or(eq(boards.type, "template"), inArray(boards.id, args.memberBoardIds))
-    : undefined;
+  const boardAccess = and(
+    args.memberBoardIds
+      ? or(eq(boards.type, "template"), inArray(boards.id, args.memberBoardIds))
+      : undefined,
+    args.boardOnlyPublicId
+      ? eq(boards.publicId, args.boardOnlyPublicId)
+      : undefined,
+  );
   const ticketId = parseTicketId(text);
   const like = `%${text.replace(/[\\%_]/g, "\\$&")}%`;
   const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];

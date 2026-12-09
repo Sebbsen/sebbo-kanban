@@ -16,8 +16,10 @@ import * as workspaceSlugRepo from "@kan/db/repository/workspaceSlug.repo";
 import { createAvatarUrlResolver } from "@kan/server/utils/avatarUrls";
 import {
   assertBoardAccess,
+  assertCanCreateWorkspace,
   assertPermission,
   filterBoardAssignable,
+  getBoardOnlyPublicId,
   isWorkspaceAdmin,
 } from "@kan/server/utils/permissions";
 import { generateUID } from "@kan/shared/utils";
@@ -205,6 +207,8 @@ export class WorkspaceService {
     userId: string;
     userEmail: string;
   }) {
+    assertCanCreateWorkspace(input.userId);
+
     if (input.slug && isCloudEnv())
       throw new BadRequestException(
         "Custom URLs are only available for Pro workspaces",
@@ -403,6 +407,7 @@ export class WorkspaceService {
           userId: input.userId,
         });
 
+    const boardOnlyPublicId = getBoardOnlyPublicId(input.userId);
     const rows = await workspaceRepo.searchBoardsAndCards(
       db,
       workspace.id,
@@ -412,6 +417,7 @@ export class WorkspaceService {
         offset,
         type: input.type,
         memberBoardIds,
+        ...(boardOnlyPublicId ? { boardOnlyPublicId } : {}),
       },
     );
 

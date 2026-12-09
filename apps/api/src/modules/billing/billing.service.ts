@@ -12,7 +12,10 @@ import * as subscriptionRepo from "@kan/db/repository/subscription.repo";
 import * as userRepo from "@kan/db/repository/user.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { createLogger } from "@kan/logger";
-import { assertPermission } from "@kan/server/utils/permissions";
+import {
+  assertCanCreateWorkspace,
+  assertPermission,
+} from "@kan/server/utils/permissions";
 import { cancelWorkspaceAccess } from "@kan/server/utils/workspace";
 import { generateUID } from "@kan/shared/utils";
 import { createStripeClient, subscriptionBillingMode } from "@kan/stripe";
@@ -149,6 +152,7 @@ export class BillingService {
         "The Pro plan is no longer available. Please choose Team.",
       );
 
+    if (!input.workspacePublicId) assertCanCreateWorkspace(user.id);
     const workspacePublicId = input.workspacePublicId ?? generateUID();
 
     if (input.workspacePublicId)

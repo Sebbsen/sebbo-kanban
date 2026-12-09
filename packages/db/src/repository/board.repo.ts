@@ -56,6 +56,7 @@ export const getAllByWorkspaceId = async (
     type?: "regular" | "template";
     archived?: boolean;
     isWorkspaceAdmin?: boolean;
+    boardOnlyPublicId?: string;
   },
 ) => {
   // Templates stay visible to the whole workspace; regular boards (public
@@ -105,6 +106,9 @@ export const getAllByWorkspaceId = async (
     where: and(
       eq(boards.workspaceId, workspaceId),
       isNull(boards.deletedAt),
+      opts?.boardOnlyPublicId
+        ? eq(boards.publicId, opts.boardOnlyPublicId)
+        : undefined,
       opts?.type ? eq(boards.type, opts.type) : undefined,
       opts?.archived !== undefined
         ? eq(boards.isArchived, opts.archived)

@@ -2,11 +2,54 @@ import { ForbiddenException, NotFoundException } from "@nestjs/common";
 
 import type { dbClient } from "@kan/db/client";
 import type { Permission, Role } from "@kan/shared";
+import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as memberRepo from "@kan/db/repository/member.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
 import { canManageRole, getDefaultPermissions } from "@kan/shared";
+
+const boardOnlyPermissions = new Set<Permission>([
+  "workspace:view",
+  "board:view",
+  "list:view",
+  "card:view",
+  "card:edit",
+  "comment:view",
+]);
+
+export function getBoardOnlyPublicId(userId: string): string | undefined {
+  const config = process.env.KAN_BOARD_ONLY_ACCOUNT?.trim();
+  if (!config) return undefined;
+
+  const scope =
+    /^([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}):([a-zA-Z0-9_-]{12})$/i.exec(
+      config,
+    );
+  if (!scope) throw new Error("Invalid KAN_BOARD_ONLY_ACCOUNT configuration");
+
+  return scope[1]?.toLowerCase() === userId.toLowerCase()
+    ? scope[2]
+    : undefined;
+}
+
+export function assertCanCreateWorkspace(userId: string): void {
+  if (getBoardOnlyPublicId(userId)) {
+    throw new ForbiddenException("This account cannot create workspaces");
+  }
+}
+
+async function hasBoardOnlyWorkspaceAccess(
+  db: dbClient,
+  boardPublicId: string,
+  workspaceId: number,
+): Promise<boolean> {
+  const board = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+    db,
+    boardPublicId,
+  );
+  return !!board && !board.deletedAt && board.workspaceId === workspaceId;
+}
 
 export async function getMemberEffectivePermissions(
   db: dbClient,
@@ -82,6 +125,15 @@ export async function hasPermission(
   workspaceId: number,
   permission: Permission,
 ): Promise<boolean> {
+  const boardPublicId = getBoardOnlyPublicId(userId);
+  if (
+    boardPublicId &&
+    (!boardOnlyPermissions.has(permission) ||
+      !(await hasBoardOnlyWorkspaceAccess(db, boardPublicId, workspaceId)))
+  ) {
+    return false;
+  }
+
   const member = await permissionRepo.getMemberWithRole(
     db,
     userId,
@@ -127,8 +179,18 @@ export async function getUserPermissions(
     member.role,
   );
 
+  const boardPublicId = getBoardOnlyPublicId(userId);
+  if (
+    boardPublicId &&
+    !(await hasBoardOnlyWorkspaceAccess(db, boardPublicId, workspaceId))
+  ) {
+    return null;
+  }
+
   return {
-    permissions,
+    permissions: boardPublicId
+      ? permissions.filter((permission) => boardOnlyPermissions.has(permission))
+      : permissions,
     role: member.role,
     roleId: member.roleId,
   };
@@ -224,7 +286,7 @@ export async function assertCanDelete(
     return;
   }
 
-  if (createdBy && createdBy === userId) {
+  if (createdBy && createdBy === userId && !getBoardOnlyPublicId(userId)) {
     return;
   }
 
@@ -251,7 +313,7 @@ export async function assertCanEdit(
     return;
   }
 
-  if (createdBy && createdBy === userId) {
+  if (createdBy && createdBy === userId && !getBoardOnlyPublicId(userId)) {
     return;
   }
 
@@ -288,6 +350,14 @@ export async function hasBoardAccess(
   userId: string,
   board: { id: number; workspaceId: number; type: string },
 ): Promise<boolean> {
+  const boardPublicId = getBoardOnlyPublicId(userId);
+  if (boardPublicId) {
+    const allowed = await boardRepo.getWorkspaceAndBoardIdByBoardPublicId(
+      db,
+      boardPublicId,
+    );
+    if (!allowed || allowed.deletedAt || allowed.id !== board.id) return false;
+  }
   if (board.type !== "regular") return true;
 
   const member = await permissionRepo.getMemberWithRole(
@@ -355,6 +425,9 @@ export async function assertCanManageBoardMembers(
   userId: string,
   board: { id: number; workspaceId: number },
 ): Promise<void> {
+  if (getBoardOnlyPublicId(userId)) {
+    throw new ForbiddenException("This account cannot manage board members");
+  }
   const member = await permissionRepo.getMemberWithRole(
     db,
     userId,

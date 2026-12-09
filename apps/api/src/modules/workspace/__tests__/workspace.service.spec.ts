@@ -261,6 +261,25 @@ describe("WorkspaceService.byId", () => {
 });
 
 describe("WorkspaceService.create", () => {
+  it("blocks workspace creation for a board-only account", async () => {
+    const userId = "3834bc5d-dbc0-4b13-9420-ef18205deba1";
+    vi.stubEnv("KAN_BOARD_ONLY_ACCOUNT", `${userId}:testboard123`);
+    const create = vi.spyOn(workspaceRepo, "create");
+
+    try {
+      await expect(
+        service.create({
+          name: "Restricted workspace",
+          userId,
+          userEmail: "restricted@example.com",
+        }),
+      ).rejects.toThrow("This account cannot create workspaces");
+      expect(create).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("rejects custom slugs in cloud", async () => {
     process.env.NEXT_PUBLIC_KAN_ENV = "cloud";
 
