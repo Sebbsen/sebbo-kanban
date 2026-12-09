@@ -1,6 +1,6 @@
 import "reflect-metadata";
 
-import type { Response } from "express";
+import type { NestExpressApplication } from "@nestjs/platform-express";
 import { NestFactory } from "@nestjs/core";
 import { ZodValidationPipe } from "nestjs-zod";
 
@@ -10,14 +10,17 @@ import { createLogger } from "@kan/logger";
 import { AppModule } from "./app.module.js";
 import { NestPinoLogger } from "./common/logging/nest-pino.logger.js";
 import { db } from "./common/session.util.js";
-import { mcpStrategy } from "./modules/mcp/mcp.strategy.js";
+import {
+  configureMcpBodyParser,
+  mcpStrategy,
+} from "./modules/mcp/mcp.strategy.js";
 import { buildOpenApiDocument, publicOpenApiDocument } from "./openapi.js";
 
 async function bootstrap() {
   // ponytail: assumes one api replica starts at a time; add an advisory lock if it scales out
   if (process.env.RUN_MIGRATIONS === "true") await runMigrations(db);
 
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: new NestPinoLogger(),
     rawBody: true,
   });
@@ -30,6 +33,7 @@ async function bootstrap() {
       "http://localhost:3000",
     credentials: true,
   });
+  configureMcpBodyParser(app);
 
   // auth and session keep the web app's /api/auth and /api/session paths;
   // MCP is versioned by its own protocol.
@@ -43,7 +47,8 @@ async function bootstrap() {
   const document = publicOpenApiDocument(buildOpenApiDocument(app));
   app
     .getHttpAdapter()
-    .get("/v1/openapi.json", (_req, res: Response) => res.json(document));
+    .getInstance()
+    .get("/v1/openapi.json", (_req, res) => res.json(document));
 
   mcpStrategy.setHttpAdapter(app.getHttpAdapter());
   app.connectMicroservice({ strategy: mcpStrategy });

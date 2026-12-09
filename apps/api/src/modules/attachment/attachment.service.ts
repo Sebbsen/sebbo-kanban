@@ -86,7 +86,7 @@ export class AttachmentService {
 
   async upload(input: {
     cardPublicId: string;
-    body: Readable;
+    body: Buffer | Readable;
     filename: string;
     contentType: string;
     size: number;
@@ -113,6 +113,11 @@ export class AttachmentService {
       contentType: input.contentType,
       size: input.size,
       userId: input.userId,
+    }).catch(async (error: unknown) => {
+      await deleteObject(bucket, s3Key).catch((err: unknown) => {
+        log.warn({ err, s3Key }, "Unable to remove the unsaved attachment");
+      });
+      throw error;
     });
   }
 
@@ -145,25 +150,28 @@ export class AttachmentService {
       userId: string;
     },
   ) {
-    const attachment = await cardAttachmentRepo.create(db, {
-      cardId: card.id,
-      filename: input.filename,
-      originalFilename: input.originalFilename,
-      contentType: input.contentType,
-      size: input.size,
-      s3Key: input.s3Key,
-      createdBy: input.userId,
-    });
+    const attachment = await db.transaction(async (tx) => {
+      const attachment = await cardAttachmentRepo.create(tx, {
+        cardId: card.id,
+        filename: input.filename,
+        originalFilename: input.originalFilename,
+        contentType: input.contentType,
+        size: input.size,
+        s3Key: input.s3Key,
+        createdBy: input.userId,
+      });
 
-    if (!attachment)
-      throw new InternalServerErrorException("Failed to create attachment");
+      if (!attachment)
+        throw new InternalServerErrorException("Failed to create attachment");
 
-    await cardActivityRepo.create(db, {
-      type: "card.updated.attachment.added",
-      cardId: card.id,
-      attachmentId: attachment.id,
-      toTitle: input.originalFilename,
-      createdBy: input.userId,
+      await cardActivityRepo.create(tx, {
+        type: "card.updated.attachment.added",
+        cardId: card.id,
+        attachmentId: attachment.id,
+        toTitle: input.originalFilename,
+        createdBy: input.userId,
+      });
+      return attachment;
     });
 
     publishBoardChange(card.boardId, input.cardPublicId);

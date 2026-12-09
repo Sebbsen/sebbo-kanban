@@ -42,15 +42,14 @@ const tools = TOOL_CLASSES.flatMap((cls) =>
     .map(
       ({ value }) =>
         Reflect.getMetadata(MCP_TOOL_METADATA_KEY, value as object) as
-          | ToolMetadata
-          | undefined,
+          ToolMetadata | undefined,
     )
     .filter((tool): tool is ToolMetadata => !!tool),
 );
 
 describe("MCP tool parameters", () => {
   it("finds every tool", () => {
-    expect(tools.length).toBe(81);
+    expect(tools.length).toBe(85);
   });
 
   it.each(tools.map((tool) => [tool.name, tool] as const))(

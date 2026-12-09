@@ -76,7 +76,11 @@ export async function proxyToApi(
   const hasBody = req.method !== "GET" && req.method !== "HEAD";
   const streamBody =
     req.method === "POST" &&
-    /\/comments\/(?:with-attachments|[^/?]+\/attachments)(?:\?|$)/.test(path);
+    (/^\/mcp\/?(?:\?|$)/i.test(path) ||
+      /\/comments\/(?:with-attachments|[^/?]+\/attachments)(?:\?|$)/.test(
+        path,
+      ) ||
+      /^\/v1\/cards\/[^/?]+\/attachments\/?(?:\?|$)/.test(path));
   let upstream: Response;
   try {
     const options: RequestInit & { duplex?: "half" } = {

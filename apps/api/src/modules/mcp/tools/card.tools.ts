@@ -15,6 +15,7 @@ import {
   CardDetailDto,
   CommentDetailResponseDto,
   CommentSchema,
+  CommentWithAttachmentsSchema,
   CreateCardSchema,
   DuplicateCardSchema,
   PublicIdResponseDto,
@@ -29,6 +30,7 @@ import {
   labelPublicId,
   workspaceMemberPublicId,
 } from "./public-ids.js";
+import { decodeUploadFiles, uploadFilesSchema } from "./upload-file.js";
 
 const CardIdSchema = z.object({ cardPublicId });
 const CreateCardWithDefaultsSchema = CreateCardSchema.extend({
@@ -45,6 +47,15 @@ const ActivitiesWithIdSchema = ActivitiesQuerySchema.extend(CardIdSchema.shape);
 const AddCommentSchema = CommentSchema.extend(CardIdSchema.shape);
 const CommentIdSchema = CardIdSchema.extend({
   commentPublicId,
+});
+const AddCommentWithAttachmentsSchema = CardIdSchema.extend({
+  comment: CommentWithAttachmentsSchema.shape.comment.describe(
+    "Optional comment text. Omit to post only the files.",
+  ),
+  files: uploadFilesSchema,
+});
+const AddCommentAttachmentsSchema = CommentIdSchema.extend({
+  files: uploadFilesSchema,
 });
 const UpdateCommentSchema = CommentIdSchema.extend(CommentSchema.shape);
 const CardLabelSchema = CardIdSchema.extend({
@@ -301,6 +312,46 @@ export class CardTools {
   ) {
     const user = requireMcpUser(rawRequest);
     return this.cardService.addComment({ ...args, userId: user.id });
+  }
+
+  @Tool({
+    name: "add_card_comment_with_attachments",
+    description: "Post a new comment with files. The comment text is optional.",
+    parameters: AddCommentWithAttachmentsSchema,
+  })
+  @McpResponse(CommentDetailResponseDto)
+  async addCardCommentWithAttachments(
+    @Payload()
+    { files, ...args }: z.infer<typeof AddCommentWithAttachmentsSchema>,
+    @Ctx() _context: unknown,
+    @McpRawRequest() rawRequest: { user?: unknown } | undefined,
+  ) {
+    const user = requireMcpUser(rawRequest);
+    return this.cardService.addComment({
+      ...args,
+      files: decodeUploadFiles(files),
+      userId: user.id,
+    });
+  }
+
+  @Tool({
+    name: "add_card_comment_attachments",
+    description: "Attach files to an existing comment on a card.",
+    parameters: AddCommentAttachmentsSchema,
+  })
+  @McpResponse(z.object({ success: z.literal(true) }))
+  async addCardCommentAttachments(
+    @Payload() { files, ...args }: z.infer<typeof AddCommentAttachmentsSchema>,
+    @Ctx() _context: unknown,
+    @McpRawRequest() rawRequest: { user?: unknown } | undefined,
+  ) {
+    const user = requireMcpUser(rawRequest);
+    await this.cardService.addCommentAttachments({
+      ...args,
+      files: decodeUploadFiles(files),
+      userId: user.id,
+    });
+    return { success: true };
   }
 
   @Tool({

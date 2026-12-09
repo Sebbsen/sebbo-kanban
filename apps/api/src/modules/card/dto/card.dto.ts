@@ -148,10 +148,12 @@ export class SetCardPinLatestDto extends createZodDto(
   z.object({ enabled: z.boolean() }),
 ) {}
 
+export const CommentWithAttachmentsSchema = z.object({
+  comment: z.string().max(10000).default(""),
+});
+
 export class CommentWithAttachmentsDto extends createZodDto(
-  z.object({
-    comment: z.string().max(10000).default(""),
-  }),
+  CommentWithAttachmentsSchema,
 ) {}
 
 export const CommentResponseSchema = z.object({

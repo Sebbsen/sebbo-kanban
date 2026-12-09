@@ -64,11 +64,19 @@ You don't need to name tools; just say what you want.
 | Boards                         | List, find, create, update, delete and move between workspaces; list archived cards |
 | Lists                          | Create, update and delete                                                           |
 | Cards                          | Get, create, update, move, duplicate, archive, unarchive, delete, and read activity |
+| Attachments and covers         | Upload files to cards and comments, and set or clear a card cover                   |
 | Comments, labels and assignees | Add, change and remove                                                              |
 | Checklists                     | Create, update and delete checklists and their items                                |
 | Members                        | Invite, remove, change roles, and manage invite links                               |
 
 Your agent can delete boards and cards and invite people. Most clients ask before running a tool; keep that on for anything that deletes or invites.
+
+### Upload files
+
+- Use `upload_attachment` for a card attachment. To set a cover, upload the image and pass its returned `publicId` to `set_card_cover`. Pass `null` to clear the cover.
+- Use `add_card_comment_with_attachments` to post files with optional text, or `add_card_comment_attachments` to add files to an existing comment.
+- The HTTP MCP server accepts `filename`, `contentBase64`, and an optional `contentType` for each file, up to 5 MiB of decoded data per call. Specify the image's MIME type for a cover.
+- The local stdio server accepts `filePath` and an optional `contentType` for each file, up to 50 MiB per call. It infers the MIME type for common image and audio files from the file extension.
 
 ## Local server
 

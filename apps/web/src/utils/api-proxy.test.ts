@@ -1,4 +1,4 @@
-import { Writable } from "stream";
+import { Readable, Writable } from "stream";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -94,6 +94,36 @@ describe("proxyToApi", () => {
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect((init.headers as Headers).get("x-admin-api-key")).toBe("secret");
   });
+
+  it.each(["/mcp", "/v1/cards/card12345678/attachments"])(
+    "streams uploads to %s",
+    async (path) => {
+      const payload = Buffer.from([0, 1, 255]);
+      const contentType =
+        path === "/mcp" ? "application/json" : "application/octet-stream";
+      const { req, res } = makeReqRes();
+      const post = Object.assign(Readable.from([payload]), {
+        method: "POST",
+        headers: {
+          "content-type": contentType,
+          "content-length": String(payload.length),
+        },
+        socket: req.socket,
+      }) as unknown as NextApiRequest;
+      fetchMock.mockImplementation(async (_url: string, init: RequestInit) => {
+        expect((init.headers as Headers).get("content-length")).toBe(
+          String(payload.length),
+        );
+        expect(init.body).toBeInstanceOf(ReadableStream);
+        expect(
+          Buffer.from(await new Response(init.body).arrayBuffer()),
+        ).toEqual(payload);
+        return new Response("{}");
+      });
+      await proxyToApi(post, res, path);
+      expect(res.status).toHaveBeenCalledWith(200);
+    },
+  );
 
   it("streams events as they arrive and hangs up when the browser does", async () => {
     const onCancel = vi.fn();

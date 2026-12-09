@@ -63,7 +63,7 @@ export const getCount = async (db: dbClient) => {
 };
 
 export const create = async (
-  db: dbClient,
+  db: dbClient | DbTransaction,
   attachmentInput: {
     cardId: number;
     filename: string;

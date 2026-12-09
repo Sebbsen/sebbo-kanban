@@ -50,7 +50,7 @@ import {
   uploadObject,
 } from "@kan/shared/utils";
 
-import type { CommentUpload } from "./comment-upload.js";
+import type { CommentUpload, InlineCommentUpload } from "./comment-upload.js";
 import { assertFound } from "../../common/assert-found.util.js";
 import { badCursorAs400 } from "../../common/pagination.js";
 import { publishBoardChange } from "../../common/realtime.js";
@@ -308,7 +308,7 @@ export class CardService {
     cardPublicId: string;
     comment: string;
     userId: string;
-    files?: CommentUpload[];
+    files?: (CommentUpload | InlineCommentUpload)[];
   }) {
     const { userId, files = [] } = input;
     const card = await cardRepo.getWorkspaceAndCardIdByCardPublicId(
@@ -389,7 +389,7 @@ export class CardService {
   private async uploadCommentFiles(
     cardPublicId: string,
     workspaceId: number,
-    files: CommentUpload[],
+    files: (CommentUpload | InlineCommentUpload)[],
   ) {
     if (!files.length) return [];
     if (files.some((file) => file.size === 0))
@@ -406,12 +406,17 @@ export class CardService {
     );
     const uploads = files.map((file) => {
       const publicId = generateUID();
+      const filename =
+        "body" in file
+          ? commentAttachmentFilename(file.filename, "utf8")
+          : commentAttachmentFilename(file.originalname);
+      const contentType = "body" in file ? file.contentType : file.mimetype;
       return {
-        path: file.path,
+        file,
         attachment: {
           publicId,
-          filename: commentAttachmentFilename(file.originalname),
-          contentType: commentAttachmentContentType(file.mimetype),
+          filename,
+          contentType: commentAttachmentContentType(contentType),
           size: file.size,
           s3Key: `comment-attachments/${workspace.publicId}/${cardPublicId}/${publicId}`,
         },
@@ -420,18 +425,18 @@ export class CardService {
     const attachments = uploads.map(({ attachment }) => attachment);
 
     try {
-      for (const { path, attachment } of uploads) {
-        const stream = createReadStream(path);
+      for (const { file, attachment } of uploads) {
+        const body = "body" in file ? file.body : createReadStream(file.path);
         try {
           await uploadObject(
             bucket,
             attachment.s3Key,
-            stream,
+            body,
             attachment.contentType,
             attachment.size,
           );
         } finally {
-          stream.destroy();
+          if (body instanceof Readable) body.destroy();
         }
       }
     } catch (error) {
@@ -534,7 +539,7 @@ export class CardService {
   async addCommentAttachments(input: {
     cardPublicId: string;
     commentPublicId: string;
-    files: CommentUpload[];
+    files: (CommentUpload | InlineCommentUpload)[];
     userId: string;
   }) {
     const { card } = await this.getEditableComment(input);

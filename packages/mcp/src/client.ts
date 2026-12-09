@@ -4,7 +4,12 @@ export interface KanConfig {
 }
 
 export interface KanClient {
-  request<T>(method: string, path: string, body?: unknown): Promise<T>;
+  request<T>(
+    method: string,
+    path: string,
+    body?: unknown,
+    fileHeaders?: Record<string, string>,
+  ): Promise<T>;
 }
 
 export function configFromEnv(): KanConfig {
@@ -37,16 +42,23 @@ export class KanApiError extends Error {
 
 export function createKanClient(config: KanConfig): KanClient {
   return {
-    async request<T>(method: string, path: string, body?: unknown): Promise<T> {
+    async request<T>(
+      method: string,
+      path: string,
+      body?: unknown,
+      fileHeaders?: Record<string, string>,
+    ): Promise<T> {
       const url = `${config.baseUrl}/api/v1${path}`;
+      const binary = body instanceof Blob || body instanceof FormData;
 
       const res = await fetch(url, {
         method,
         headers: {
-          "Content-Type": "application/json",
+          ...(binary ? fileHeaders : { "Content-Type": "application/json" }),
           Authorization: `Bearer ${config.apiToken}`,
         },
-        body: body !== undefined ? JSON.stringify(body) : undefined,
+        body: binary ? body : JSON.stringify(body),
+        redirect: binary ? "error" : "follow",
       });
 
       // Tools reply with the body, so give no-content responses one.

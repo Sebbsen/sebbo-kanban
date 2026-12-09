@@ -5,7 +5,7 @@ import { configFromEnv, createKanClient } from "./client.js";
 import { createKanMcpServer } from "./server.js";
 
 const client = createKanClient(configFromEnv());
-const server = createKanMcpServer(client);
+const server = createKanMcpServer(client, { allowLocalFiles: true });
 
 const transport = new StdioServerTransport();
 await server.connect(transport);

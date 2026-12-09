@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { fileURLToPath } from "node:url";
 import type { AddressInfo } from "node:net";
 import {
   Client,
@@ -20,7 +21,7 @@ describe("createKanMcpServer over Streamable HTTP", () => {
     request.mockReset();
 
     httpServer = createServer((req, res) => {
-      const mcpServer = createKanMcpServer(client);
+      const mcpServer = createKanMcpServer(client, { allowLocalFiles: true });
       const transport = new NodeStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
       });
@@ -69,6 +70,80 @@ describe("createKanMcpServer over Streamable HTTP", () => {
     expect(content?.text).toContain("Roadmap");
 
     await mcpClient.close();
+  });
+
+  it("sends local uploads to the card and comment REST endpoints", async () => {
+    const mcpClient = new Client({ name: "test-client", version: "0.0.0" });
+    await mcpClient.connect(new StreamableHTTPClientTransport(baseUrl));
+    const cardPublicId = "card12345678";
+    const file = { filePath: fileURLToPath(import.meta.url) };
+    const attachmentPublicId = "file12345678";
+    request.mockResolvedValueOnce({ publicId: attachmentPublicId });
+    request.mockResolvedValue({ success: true });
+
+    try {
+      const attachment = await mcpClient.callTool({
+        name: "upload_attachment",
+        arguments: { cardPublicId, file },
+      });
+      expect(attachment.isError).toBeFalsy();
+      expect(request).toHaveBeenNthCalledWith(
+        1,
+        "POST",
+        `/cards/${cardPublicId}/attachments`,
+        expect.any(Blob),
+        {
+          "Content-Type": "application/octet-stream",
+          "X-File-Content-Type": "application/octet-stream",
+          "X-Original-Filename": "server.test.ts",
+        },
+      );
+
+      const cover = await mcpClient.callTool({
+        name: "set_card_cover",
+        arguments: { cardPublicId, attachmentPublicId },
+      });
+      expect(cover.isError).toBeFalsy();
+      expect(request).toHaveBeenNthCalledWith(
+        2,
+        "PUT",
+        `/cards/${cardPublicId}/attachments/cover`,
+        { attachmentPublicId },
+      );
+
+      const comment = await mcpClient.callTool({
+        name: "add_card_comment_with_attachments",
+        arguments: { cardPublicId, comment: "Review", files: [file] },
+      });
+      expect(comment.isError).toBeFalsy();
+      expect(request).toHaveBeenNthCalledWith(
+        3,
+        "POST",
+        `/cards/${cardPublicId}/comments/with-attachments`,
+        expect.any(FormData),
+      );
+      const form = request.mock.calls[2]?.[2] as FormData;
+      expect(form.get("comment")).toBe("Review");
+      expect(form.get("files")).toMatchObject({
+        name: "server.test.ts",
+        type: "application/octet-stream",
+      });
+
+      const commentPublicId = "comm12345678";
+      const existing = await mcpClient.callTool({
+        name: "add_card_comment_attachments",
+        arguments: { cardPublicId, commentPublicId, files: [file] },
+      });
+      expect(existing.isError).toBeFalsy();
+      expect(request).toHaveBeenNthCalledWith(
+        4,
+        "POST",
+        `/cards/${cardPublicId}/comments/${commentPublicId}/attachments`,
+        expect.any(FormData),
+      );
+    } finally {
+      await mcpClient.close();
+    }
   });
 
   it("sends get_board filters as the labels and members params the API reads", async () => {

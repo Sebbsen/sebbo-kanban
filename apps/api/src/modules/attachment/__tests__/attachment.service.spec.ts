@@ -131,6 +131,36 @@ describe("AttachmentService.upload", () => {
       expect.objectContaining({ s3Key: key, originalFilename: "my file.png" }),
     );
   });
+
+  it("removes the stored file if recording the attachment fails", async () => {
+    const body = Buffer.from("file bytes");
+    const put = vi.spyOn(sharedUtils, "uploadObject").mockResolvedValue();
+    const remove = vi.spyOn(sharedUtils, "deleteObject").mockResolvedValue();
+    vi.spyOn(cardAttachmentRepo, "create").mockResolvedValue(createdAttachment);
+    vi.mocked(cardActivityRepo.create).mockRejectedValueOnce(
+      new Error("Activity write failed"),
+    );
+
+    await expect(
+      service.upload({
+        cardPublicId: "card_12345678",
+        body,
+        filename: "file.png",
+        contentType: "image/png",
+        size: body.length,
+        userId: "user_1",
+      }),
+    ).rejects.toThrow("Activity write failed");
+
+    expect(put).toHaveBeenCalledWith(
+      "attachments",
+      expect.any(String),
+      body,
+      "image/png",
+      body.length,
+    );
+    expect(remove).toHaveBeenCalledWith("attachments", put.mock.calls[0]?.[1]);
+  });
 });
 
 describe("AttachmentService.confirm", () => {

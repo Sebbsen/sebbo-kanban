@@ -22,6 +22,13 @@ export interface CommentUpload {
   size: number;
 }
 
+export interface InlineCommentUpload {
+  filename: string;
+  contentType: string;
+  body: Buffer;
+  size: number;
+}
+
 export const commentFilesSchema = {
   type: "array",
   items: { type: "string", format: "binary" },
@@ -79,11 +86,16 @@ export function commentAttachmentContentType(type: string) {
     : "application/octet-stream";
 }
 
-export function commentAttachmentFilename(original: string) {
+export function commentAttachmentFilename(
+  original: string,
+  encoding: "latin1" | "utf8" = "latin1",
+) {
   const raw = Buffer.from(original, "latin1");
   const decoded = raw.toString("utf8");
   const filename =
-    !decoded.includes("\uFFFD") && raw.toString("latin1") === original
+    encoding === "latin1" &&
+    !decoded.includes("\uFFFD") &&
+    raw.toString("latin1") === original
       ? decoded
       : original;
   return (

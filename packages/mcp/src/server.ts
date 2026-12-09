@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 
 import type { KanClient } from "./client.js";
+import { registerAttachmentTools } from "./tools/attachment.js";
 import { registerBoardTools } from "./tools/board.js";
 import { registerCardTools } from "./tools/card.js";
 import { registerChecklistTools } from "./tools/checklist.js";
@@ -9,7 +10,10 @@ import { registerListTools } from "./tools/list.js";
 import { registerMemberTools } from "./tools/member.js";
 import { registerWorkspaceTools } from "./tools/workspace.js";
 
-export function createKanMcpServer(client: KanClient): McpServer {
+export function createKanMcpServer(
+  client: KanClient,
+  { allowLocalFiles = false } = {},
+): McpServer {
   const server = new McpServer({
     name: "kan",
     version: "0.1.0",
@@ -19,6 +23,7 @@ export function createKanMcpServer(client: KanClient): McpServer {
   registerBoardTools(server, client);
   registerListTools(server, client);
   registerCardTools(server, client);
+  registerAttachmentTools(server, client, allowLocalFiles);
   registerChecklistTools(server, client);
   registerLabelTools(server, client);
   registerMemberTools(server, client);
