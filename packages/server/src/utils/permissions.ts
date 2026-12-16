@@ -14,6 +14,7 @@ const boardOnlyPermissions = new Set<Permission>([
   "board:view",
   "list:view",
   "card:view",
+  "card:create",
   "card:edit",
   "comment:view",
 ]);

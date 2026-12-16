@@ -2,9 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
+import * as permissionRepo from "@kan/db/repository/permission.repo";
 
 import {
+  assertCanDelete,
   filterBoardAssignable,
+  getUserPermissions,
   hasBoardAccess,
   hasPermission,
 } from "./permissions";
@@ -17,7 +20,11 @@ vi.mock("@kan/db/repository/boardMember.repo", () => ({
   getWorkspaceMemberIds: vi.fn(),
 }));
 vi.mock("@kan/db/repository/member.repo", () => ({}));
-vi.mock("@kan/db/repository/permission.repo", () => ({}));
+vi.mock("@kan/db/repository/permission.repo", () => ({
+  getMemberWithRole: vi.fn(),
+  getMemberPermissionOverride: vi.fn(),
+  getMemberPermissionOverrides: vi.fn(),
+}));
 
 const db = {} as never;
 const admin = { id: 1, role: "admin" };
@@ -35,6 +42,41 @@ describe("board-only permissions", () => {
   });
 
   afterEach(() => vi.unstubAllEnvs());
+
+  it("honours a guest's create grant in the API and UI without allowing deletion", async () => {
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue({
+      id: 2,
+      publicId: "testmember12",
+      role: "guest",
+      roleId: null,
+    });
+    const grant = {
+      id: 1,
+      workspaceMemberId: 2,
+      permission: "card:create",
+      granted: true,
+      createdAt: new Date(),
+      updatedAt: null,
+    };
+    vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
+      grant,
+    );
+    vi.mocked(permissionRepo.getMemberPermissionOverrides).mockResolvedValue([
+      grant,
+    ]);
+
+    await expect(hasPermission(db, userId, 1, "card:create")).resolves.toBe(
+      true,
+    );
+    const access = await getUserPermissions(db, userId, 1);
+    expect(access?.permissions).toContain("card:create");
+    await expect(hasPermission(db, userId, 2, "card:create")).resolves.toBe(
+      false,
+    );
+    await expect(
+      assertCanDelete(db, userId, 1, "card:delete", userId),
+    ).rejects.toThrow("permission to delete");
+  });
 
   it("denies other boards and templates for the configured account", async () => {
     await expect(
