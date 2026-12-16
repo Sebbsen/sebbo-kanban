@@ -16,8 +16,12 @@ const boardOnlyPermissions = new Set<Permission>([
   "card:view",
   "card:create",
   "card:edit",
+  "card:delete",
   "comment:view",
   "comment:create",
+  "comment:edit",
+  "comment:delete",
+  "member:view",
 ]);
 
 export function getBoardOnlyPublicId(userId: string): string | undefined {

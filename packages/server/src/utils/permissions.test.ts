@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as boardRepo from "@kan/db/repository/board.repo";
 import * as boardMemberRepo from "@kan/db/repository/boardMember.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
+import { getDefaultPermissions } from "@kan/shared";
 
 import {
   assertCanDelete,
@@ -41,7 +42,36 @@ describe("board-only permissions", () => {
     ).mockResolvedValue({ id: 9, workspaceId: 1, deletedAt: null } as never);
   });
 
-  afterEach(() => vi.unstubAllEnvs());
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetAllMocks();
+  });
+
+  it("keeps member rights except creating boards and managing lists", async () => {
+    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue({
+      id: 2,
+      publicId: "testmember12",
+      role: "member",
+      roleId: null,
+    });
+    vi.mocked(permissionRepo.getMemberPermissionOverrides).mockResolvedValue(
+      [],
+    );
+    const denied = ["board:create", "list:create", "list:edit", "list:delete"];
+    const defaults = getDefaultPermissions("member");
+    const access = await getUserPermissions(db, userId, 1);
+    expect(access?.permissions).toEqual(
+      defaults.filter((p) => !denied.includes(p)),
+    );
+    for (const permission of defaults) {
+      await expect(hasPermission(db, userId, 1, permission)).resolves.toBe(
+        !denied.includes(permission),
+      );
+    }
+    await expect(
+      assertCanDelete(db, userId, 1, "list:delete", userId),
+    ).rejects.toThrow("permission to delete");
+  });
 
   it.each([
     ["card:create", "card:delete"],
@@ -63,9 +93,9 @@ describe("board-only permissions", () => {
         createdAt: new Date(),
         updatedAt: null,
       };
-      vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
-        grant,
-      );
+      vi.mocked(
+        permissionRepo.getMemberPermissionOverride,
+      ).mockResolvedValueOnce(grant);
       vi.mocked(permissionRepo.getMemberPermissionOverrides).mockResolvedValue([
         grant,
       ]);
