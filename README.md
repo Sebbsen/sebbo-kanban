@@ -122,7 +122,7 @@ At minimum, you'll need:
 | `POSTGRES_URL`          | PostgreSQL connection URL      | `postgres://kan:pass@postgres:5432/kan_db`  |
 | `NEXT_PUBLIC_BASE_URL`  | Base URL of your installation  | `http://localhost:3000`                   |
 | `BETTER_AUTH_SECRET`    | Auth encryption secret         | Random 32+ char string                    |
-| `KAN_BOARD_ONLY_ACCOUNT` | Restrict one account to creating and editing cards on one board and block workspace creation | `user UUID:board public ID` |
+| `KAN_BOARD_ONLY_ACCOUNT` | Restrict one account to creating, editing and commenting on cards on one board and block workspace creation | `user UUID:board public ID` |
 
 Optional integrations (email/SMTP, OAuth and OIDC login, S3-compatible file storage, Trello import, rate limiting, white labelling, and more) are configured through additional variables. See [.env.example](./.env.example) for the complete list.
 

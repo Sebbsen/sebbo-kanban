@@ -43,40 +43,46 @@ describe("board-only permissions", () => {
 
   afterEach(() => vi.unstubAllEnvs());
 
-  it("honours a guest's create grant in the API and UI without allowing deletion", async () => {
-    vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue({
-      id: 2,
-      publicId: "testmember12",
-      role: "guest",
-      roleId: null,
-    });
-    const grant = {
-      id: 1,
-      workspaceMemberId: 2,
-      permission: "card:create",
-      granted: true,
-      createdAt: new Date(),
-      updatedAt: null,
-    };
-    vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
-      grant,
-    );
-    vi.mocked(permissionRepo.getMemberPermissionOverrides).mockResolvedValue([
-      grant,
-    ]);
+  it.each([
+    ["card:create", "card:delete"],
+    ["comment:create", "comment:delete"],
+  ] as const)(
+    "honours %s for a guest only in the allowed workspace and denies %s",
+    async (permission, deletion) => {
+      vi.mocked(permissionRepo.getMemberWithRole).mockResolvedValue({
+        id: 2,
+        publicId: "testmember12",
+        role: "guest",
+        roleId: null,
+      });
+      const grant = {
+        id: 1,
+        workspaceMemberId: 2,
+        permission,
+        granted: true,
+        createdAt: new Date(),
+        updatedAt: null,
+      };
+      vi.mocked(permissionRepo.getMemberPermissionOverride).mockResolvedValue(
+        grant,
+      );
+      vi.mocked(permissionRepo.getMemberPermissionOverrides).mockResolvedValue([
+        grant,
+      ]);
 
-    await expect(hasPermission(db, userId, 1, "card:create")).resolves.toBe(
-      true,
-    );
-    const access = await getUserPermissions(db, userId, 1);
-    expect(access?.permissions).toContain("card:create");
-    await expect(hasPermission(db, userId, 2, "card:create")).resolves.toBe(
-      false,
-    );
-    await expect(
-      assertCanDelete(db, userId, 1, "card:delete", userId),
-    ).rejects.toThrow("permission to delete");
-  });
+      await expect(hasPermission(db, userId, 1, permission)).resolves.toBe(
+        true,
+      );
+      const access = await getUserPermissions(db, userId, 1);
+      expect(access?.permissions).toContain(permission);
+      await expect(hasPermission(db, userId, 2, permission)).resolves.toBe(
+        false,
+      );
+      await expect(
+        assertCanDelete(db, userId, 1, deletion, userId),
+      ).rejects.toThrow("permission to delete");
+    },
+  );
 
   it("denies other boards and templates for the configured account", async () => {
     await expect(
